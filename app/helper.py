@@ -138,20 +138,24 @@ def answers_match(user_answer, correct_answer):
         return False
 
 
-def mastery_label(percent):
-    if percent < 50:
+def mastery_label(score):
+    if score < 0.5:
         return 'ضعیف'
-    if percent < 80:
+    if score < 0.8:
         return 'متوسط'
     return 'قوی'
 
 
+def practice_count_for_score(score):
+    if score < 0.5:
+        return 15
+    if score < 0.8:
+        return 8
+    return 3
+
+
 def needed_practice(percent):
-    if percent < 50:
-        return 10
-    if percent < 80:
-        return 5
-    return 2
+    return practice_count_for_score((percent or 0) / 100.0)
 
 
 def pick(items, k=1):
@@ -162,9 +166,15 @@ def pick(items, k=1):
     return random.sample(items, k)
 
 
+def pick_unique(items, count):
+    items = list(items)
+    random.shuffle(items)
+    return items[:min(count, len(items))]
+
+
 def level_weight(level):
     if level == 'آسان':
-        return 1
+        return 1.0
     if level == 'سخت':
-        return 3
-    return 2
+        return 1.4
+    return 1.2
