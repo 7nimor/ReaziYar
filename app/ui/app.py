@@ -1,4 +1,5 @@
 import os
+import sys
 from tkinter import messagebox
 
 import customtkinter as ctk
@@ -43,6 +44,7 @@ class RiaziyarApp(ctk.CTk):
         self.set_student(self.current_student_id)
         self.show('HomeView')
         self.after(400, self._show_credit_once)
+        self.after(700, self._ensure_desktop_shortcut)
 
     def _set_icon(self):
         if os.path.exists(ICON_PATH):
@@ -64,6 +66,39 @@ class RiaziyarApp(ctk.CTk):
             return
         messagebox.showinfo('ریاضی‌یار ششم', CREDIT_TEXT)
         try:
+            with open(flag, 'w', encoding='utf-8') as f:
+                f.write('1')
+        except Exception:
+            pass
+
+    def _ensure_desktop_shortcut(self):
+        if sys.platform != 'win32' or not getattr(sys, 'frozen', False):
+            return
+        flag = os.path.join(WRITE_DIR, '.riaziyar_shortcut_ok')
+        if os.path.exists(flag):
+            return
+        try:
+            import ctypes
+            import subprocess
+            buf = ctypes.create_unicode_buffer(260)
+            ctypes.windll.shell32.SHGetFolderPathW(None, 0, None, 0, buf)
+            desk = buf.value if buf.value else os.path.join(os.path.expanduser('~'), 'Desktop')
+            target = sys.executable
+            link = os.path.join(desk, 'Riaziyar.lnk')
+            ps = (
+                "$ws = New-Object -ComObject WScript.Shell; "
+                f"$s = $ws.CreateShortcut('{link.replace(chr(39), chr(39)+chr(39))}'); "
+                f"$s.TargetPath = '{target.replace(chr(39), chr(39)+chr(39))}'; "
+                f"$s.WorkingDirectory = '{os.path.dirname(target).replace(chr(39), chr(39)+chr(39))}'; "
+                f"$s.IconLocation = '{target.replace(chr(39), chr(39)+chr(39))}'; "
+                "$s.Save()"
+            )
+            subprocess.run(
+                ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ps],
+                check=False,
+                creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+                timeout=20,
+            )
             with open(flag, 'w', encoding='utf-8') as f:
                 f.write('1')
         except Exception:

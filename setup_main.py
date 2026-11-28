@@ -24,6 +24,34 @@ def install_dir():
     return path
 
 
+def desktop_dir():
+    if sys.platform == 'win32':
+        try:
+            import ctypes
+            buf = ctypes.create_unicode_buffer(260)
+            ctypes.windll.shell32.SHGetFolderPathW(None, 0, None, 0, buf)
+            if buf.value and os.path.isdir(buf.value):
+                return buf.value
+        except Exception:
+            pass
+        for key in ('OneDrive', 'USERPROFILE'):
+            root = os.environ.get(key, '')
+            for name in ('Desktop', 'Desktop'):
+                path = os.path.join(root, name)
+                if os.path.isdir(path):
+                    return path
+    path = os.path.join(os.path.expanduser('~'), 'Desktop')
+    return path if os.path.isdir(path) else os.path.expanduser('~')
+
+
+def programs_dir():
+    appdata = os.environ.get('APPDATA', '')
+    path = os.path.join(appdata, 'Microsoft', 'Windows', 'Start Menu', 'Programs')
+    if os.path.isdir(path):
+        return path
+    return None
+
+
 def find_app_exe():
     candidates = [
         os.path.join(bundle_dir(), 'Riaziyar.exe'),
@@ -36,47 +64,72 @@ def find_app_exe():
     return None
 
 
+def _ps_quote(value):
+    return "'" + str(value).replace("'", "''") + "'"
+
+
 def make_shortcut(target, link_path):
+    target = os.path.abspath(target)
+    link_path = os.path.abspath(link_path)
+    work = os.path.dirname(target)
+    os.makedirs(os.path.dirname(link_path), exist_ok=True)
     ps = (
         f"$ws = New-Object -ComObject WScript.Shell; "
-        f"$s = $ws.CreateShortcut('{link_path}'); "
-        f"$s.TargetPath = '{target}'; "
-        f"$s.WorkingDirectory = '{os.path.dirname(target)}'; "
-        f"$s.IconLocation = '{target}'; "
+        f"$s = $ws.CreateShortcut({_ps_quote(link_path)}); "
+        f"$s.TargetPath = {_ps_quote(target)}; "
+        f"$s.WorkingDirectory = {_ps_quote(work)}; "
+        f"$s.IconLocation = {_ps_quote(target)}; "
         f"$s.Save()"
     )
-    subprocess.run(
-        ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ps],
-        check=False,
-        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
-    )
+    flags = 0
+    if sys.platform == 'win32':
+        flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+    try:
+        subprocess.run(
+            ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ps],
+            check=False,
+            creationflags=flags,
+            timeout=20,
+        )
+    except Exception:
+        pass
+    if os.path.exists(link_path):
+        return True
+    vbs = os.path.join(os.environ.get('TEMP', '.'), 'riaziyar_shortcut.vbs')
+    try:
+        with open(vbs, 'w', encoding='utf-8') as f:
+            f.write(f'Set s = CreateObject("WScript.Shell").CreateShortcut("{link_path}")\n')
+            f.write(f's.TargetPath = "{target}"\n')
+            f.write(f's.WorkingDirectory = "{work}"\n')
+            f.write(f's.IconLocation = "{target}"\n')
+            f.write('s.Save\n')
+        subprocess.run(['wscript', '//B', vbs], check=False, creationflags=flags, timeout=20)
+    except Exception:
+        pass
+    return os.path.exists(link_path)
 
 
 def do_install():
     src = find_app_exe()
     if not src:
-        messagebox.showerror('ریاضی‌یار', 'فایل برنامه پیدا نشد.')
+        messagebox.showerror('Riaziyar', 'App file not found.')
         return None
     dest_dir = install_dir()
     dest = os.path.join(dest_dir, 'Riaziyar.exe')
     shutil.copy2(src, dest)
-    desktop = os.path.join(os.path.expanduser('~'), 'Desktop')
-    if not os.path.isdir(desktop):
-        desktop = os.path.join(os.environ.get('USERPROFILE', ''), 'Desktop')
-    make_shortcut(dest, os.path.join(desktop, 'ریاضی‌یار ششم.lnk'))
-    programs = os.path.join(
-        os.environ.get('APPDATA', ''),
-        'Microsoft', 'Windows', 'Start Menu', 'Programs',
-    )
-    if os.path.isdir(programs):
-        make_shortcut(dest, os.path.join(programs, 'ریاضی‌یار ششم.lnk'))
-    return dest
+    desk = desktop_dir()
+    ok1 = make_shortcut(dest, os.path.join(desk, 'Riaziyar.lnk'))
+    prog = programs_dir()
+    ok2 = False
+    if prog:
+        ok2 = make_shortcut(dest, os.path.join(prog, 'Riaziyar.lnk'))
+    return dest, ok1 or ok2
 
 
 def main():
     root = tk.Tk()
-    root.title('نصب ریاضی‌یار ششم')
-    root.geometry('520x280')
+    root.title('Riaziyar Setup')
+    root.geometry('540x300')
     root.resizable(False, False)
     try:
         root.iconbitmap(default=os.path.join(bundle_dir(), 'app.ico'))
@@ -89,15 +142,20 @@ def main():
         frame,
         text=CREDIT,
         font=('Tahoma', 11),
-        wraplength=460,
+        wraplength=480,
         justify='right',
     ).pack(anchor='e', pady=(16, 20))
 
     def on_install():
-        dest = do_install()
-        if not dest:
+        result = do_install()
+        if not result:
             return
-        messagebox.showinfo('ریاضی‌یار ششم', 'نصب تمام شد.\nمیانبر روی دسکتاپ ساخته شد.')
+        dest, has_shortcut = result
+        if has_shortcut:
+            msg = 'نصب تمام شد.\nمیانبر Riaziyar روی دسکتاپ ساخته شد.'
+        else:
+            msg = 'نصب تمام شد.\nاگر میانبر دیده نشد، از مسیر زیر اجرا کن:\n' + dest
+        messagebox.showinfo('ریاضی‌یار ششم', msg)
         root.destroy()
         os.startfile(dest)
 

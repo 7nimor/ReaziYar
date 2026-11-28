@@ -42,6 +42,8 @@ def fa(text):
     if text is None:
         return ''
     text = str(text)
+    if sys.platform == 'win32':
+        return text
     try:
         reshaper = arabic_reshaper.ArabicReshaper(configuration={
             'delete_harakat': False,
@@ -136,31 +138,33 @@ def answers_match(user_answer, correct_answer):
         return False
 
 
-def mastery_label(score):
-    if score < 0.5:
+def mastery_label(percent):
+    if percent < 50:
         return 'ضعیف'
-    if score < 0.8:
+    if percent < 80:
         return 'متوسط'
     return 'قوی'
 
 
-def practice_count_for_score(score):
-    if score < 0.5:
-        return 15
-    if score < 0.8:
-        return 8
-    return 3
+def needed_practice(percent):
+    if percent < 50:
+        return 10
+    if percent < 80:
+        return 5
+    return 2
 
 
-def pick_unique(items, count):
+def pick(items, k=1):
     items = list(items)
-    random.shuffle(items)
-    return items[:min(count, len(items))]
+    if not items:
+        return []
+    k = min(k, len(items))
+    return random.sample(items, k)
 
 
 def level_weight(level):
     if level == 'آسان':
-        return 1.0
+        return 1
     if level == 'سخت':
-        return 1.4
-    return 1.2
+        return 3
+    return 2

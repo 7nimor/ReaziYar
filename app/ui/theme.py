@@ -48,18 +48,23 @@ def setup_theme():
     for path in (FONT_REGULAR, FONT_BOLD):
         if not os.path.exists(path):
             continue
-        FontManager.load_font(path)
+        try:
+            FontManager.load_font(path)
+        except Exception:
+            pass
         _register_windows_font(path)
 
 
 def font(size=18, weight='normal'):
-    try:
-        return ctk.CTkFont(family=FONT_FAMILY, size=size, weight=weight)
-    except Exception:
+    families = [FONT_FAMILY, 'Vazirmatn', 'Tahoma', 'Segoe UI', 'Arial']
+    if sys.platform == 'win32':
+        families = ['Tahoma', FONT_FAMILY, 'Vazirmatn', 'Segoe UI', 'Arial']
+    for family in families:
         try:
-            return ctk.CTkFont(family='Tahoma', size=size, weight=weight)
+            return ctk.CTkFont(family=family, size=size, weight=weight)
         except Exception:
-            return ctk.CTkFont(size=size, weight=weight)
+            continue
+    return ctk.CTkFont(size=size, weight=weight)
 
 
 def t(text):
