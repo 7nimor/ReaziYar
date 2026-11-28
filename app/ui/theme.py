@@ -1,5 +1,5 @@
 import os
-import shutil
+import sys
 
 import customtkinter as ctk
 from customtkinter import FontManager
@@ -28,7 +28,17 @@ COLORS = {
 FONT_DIR = os.path.join(BASE_DIR, 'assets', 'fonts')
 FONT_REGULAR = os.path.join(FONT_DIR, 'Vazirmatn-Regular.ttf')
 FONT_BOLD = os.path.join(FONT_DIR, 'Vazirmatn-Bold.ttf')
-FONT_FAMILY = 'Noto Naskh Arabic'
+FONT_FAMILY = 'Vazirmatn'
+
+
+def _register_windows_font(path):
+    if sys.platform != 'win32' or not os.path.exists(path):
+        return
+    try:
+        import ctypes
+        ctypes.windll.gdi32.AddFontResourceExW(os.path.abspath(path), 0x10, 0)
+    except Exception:
+        pass
 
 
 def setup_theme():
@@ -36,14 +46,10 @@ def setup_theme():
     ctk.set_default_color_theme('green')
     FontManager.init_font_manager()
     for path in (FONT_REGULAR, FONT_BOLD):
-        if os.path.exists(path):
-            FontManager.load_font(path)
-            try:
-                dest = os.path.expanduser('~/.fonts/')
-                os.makedirs(dest, exist_ok=True)
-                shutil.copy(path, dest)
-            except Exception:
-                pass
+        if not os.path.exists(path):
+            continue
+        FontManager.load_font(path)
+        _register_windows_font(path)
 
 
 def font(size=18, weight='normal'):
@@ -51,7 +57,7 @@ def font(size=18, weight='normal'):
         return ctk.CTkFont(family=FONT_FAMILY, size=size, weight=weight)
     except Exception:
         try:
-            return ctk.CTkFont(family='Noto Sans Arabic UI', size=size, weight=weight)
+            return ctk.CTkFont(family='Tahoma', size=size, weight=weight)
         except Exception:
             return ctk.CTkFont(size=size, weight=weight)
 

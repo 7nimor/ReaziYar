@@ -27,7 +27,11 @@ ASSETS_DIR = os.path.join(BASE_DIR, 'assets')
 FONT_PATH = os.path.join(ASSETS_DIR, 'fonts', 'Vazirmatn-Regular.ttf')
 LOGO_PATH = os.path.join(ASSETS_DIR, 'logo.png')
 ICON_PATH = os.path.join(ASSETS_DIR, 'app.ico')
-DB_PATH = os.path.join(WRITE_DIR, 'app', 'data', 'riaziyar.db') if not getattr(sys, 'frozen', False) else os.path.join(WRITE_DIR, 'riaziyar.db')
+DB_PATH = (
+    os.path.join(WRITE_DIR, 'app', 'data', 'riaziyar_user.db')
+    if not getattr(sys, 'frozen', False)
+    else os.path.join(WRITE_DIR, 'riaziyar_user.db')
+)
 CREDIT_TEXT = (
     'این محصول حاصل تلاش معلم کلاس ششم مدرسه شهید نیک‌نژاد '
     'ناحیه ۴ کرج، نیما اورنگی تهیه شده است.'
@@ -39,9 +43,16 @@ def fa(text):
         return ''
     text = str(text)
     try:
-        return get_display(arabic_reshaper.reshape(text))
+        reshaper = arabic_reshaper.ArabicReshaper(configuration={
+            'delete_harakat': False,
+            'support_ligatures': True,
+        })
+        return get_display(reshaper.reshape(text))
     except Exception:
-        return text
+        try:
+            return get_display(arabic_reshaper.reshape(text))
+        except Exception:
+            return text
 
 
 def to_fa_digits(value):

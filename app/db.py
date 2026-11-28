@@ -1,7 +1,7 @@
 import os
 import sqlite3
 
-from app.helper import DB_PATH, load_json, now_str
+from app.helper import DB_PATH, now_str
 
 
 SCHEMA = """
@@ -61,46 +61,11 @@ class Database:
         conn.commit()
         count = conn.execute('SELECT COUNT(*) AS c FROM students').fetchone()['c']
         if count == 0:
-            cls.seed_sample(conn)
-        conn.close()
-
-    @classmethod
-    def seed_sample(cls, conn=None):
-        close = False
-        if conn is None:
-            conn = cls.connect()
-            close = True
-        students = load_json('sample_students.json')
-        s = students[0]
-        cur = conn.execute(
-            'INSERT INTO students(first_name, last_name, class_name, created_at) VALUES (?, ?, ?, ?)',
-            (s['first_name'], s['last_name'], s.get('class_name', 'ششم'), now_str())
-        )
-        student_id = cur.lastrowid
-        conn.execute('INSERT INTO stars(student_id, total) VALUES (?, ?)', (student_id, s.get('stars', 0)))
-        for item in s.get('history', []):
-            cur2 = conn.execute(
-                'INSERT INTO sessions(student_id, mode, chapter_id, started_at, finished_at) VALUES (?, ?, ?, ?, ?)',
-                (student_id, item.get('mode', 'diagnostic'), item.get('chapter_id'), item.get('started_at'), item.get('finished_at'))
+            cur = conn.execute(
+                'INSERT INTO students(first_name, last_name, class_name, created_at) VALUES (?, ?, ?, ?)',
+                ('دانش‌آموز', '', 'ششم', now_str())
             )
-            session_id = cur2.lastrowid
-            for ans in item.get('answers', []):
-                conn.execute(
-                    '''INSERT INTO answers(session_id, student_id, question_id, skill_id, chapter_id, user_answer, correct, level, answered_at)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)''',
-                    (
-                        session_id,
-                        student_id,
-                        ans['question_id'],
-                        ans['skill_id'],
-                        ans['chapter_id'],
-                        ans.get('user_answer', ''),
-                        1 if ans.get('correct') else 0,
-                        ans.get('level', 'متوسط'),
-                        ans.get('answered_at', now_str()),
-                    )
-                )
-        conn.commit()
-        if close:
-            conn.close()
+            conn.execute('INSERT INTO stars(student_id, total) VALUES (?, 0)', (cur.lastrowid,))
+            conn.commit()
+        conn.close()
 
