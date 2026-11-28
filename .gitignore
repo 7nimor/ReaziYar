@@ -1,0 +1,9 @@
+.venv/
+.tkdeps/
+__pycache__/
+*.pyc
+app/data/riaziyar.db
+reports/
+build/
+dist/
+*.spec.bak

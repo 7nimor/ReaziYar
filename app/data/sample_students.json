@@ -1,0 +1,1814 @@
+[
+  {
+    "first_name": "علی",
+    "last_name": "محمدی",
+    "class_name": "ششم الف",
+    "stars": 12,
+    "history": [
+      {
+        "mode": "diagnostic",
+        "chapter_id": null,
+        "started_at": "2026-11-20 10:00:00",
+        "finished_at": "2026-11-20 10:20:00",
+        "answers": [
+          {
+            "question_id": "q0101",
+            "skill_id": "ch3_mul",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 10:00:00"
+          },
+          {
+            "question_id": "q0052",
+            "skill_id": "ch2_mul",
+            "chapter_id": "ch2",
+            "user_answer": "1/6",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 10:01:00"
+          },
+          {
+            "question_id": "q0198",
+            "skill_id": "ch6_percent",
+            "chapter_id": "ch6",
+            "user_answer": "100",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 10:02:00"
+          },
+          {
+            "question_id": "q0083",
+            "skill_id": "ch3_review",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 10:03:00"
+          },
+          {
+            "question_id": "q0080",
+            "skill_id": "ch2_calc",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 10:04:00"
+          },
+          {
+            "question_id": "q0233",
+            "skill_id": "ch7_trunc",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 10:05:00"
+          },
+          {
+            "question_id": "q0139",
+            "skill_id": "ch4_coord",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 10:06:00"
+          },
+          {
+            "question_id": "q0175",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 10:07:00"
+          },
+          {
+            "question_id": "q0244",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 10:08:00"
+          },
+          {
+            "question_id": "q0187",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 10:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-21 10:00:00",
+        "finished_at": "2026-11-21 10:20:00",
+        "answers": [
+          {
+            "question_id": "q0207",
+            "skill_id": "ch6_money",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-21 10:00:00"
+          },
+          {
+            "question_id": "q0006",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "39",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 10:01:00"
+          },
+          {
+            "question_id": "q0127",
+            "skill_id": "ch4_center",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 10:02:00"
+          },
+          {
+            "question_id": "q0041",
+            "skill_id": "ch1_integer",
+            "chapter_id": "ch1",
+            "user_answer": "-9",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 10:03:00"
+          },
+          {
+            "question_id": "q0131",
+            "skill_id": "ch4_rotate",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-21 10:04:00"
+          },
+          {
+            "question_id": "q0195",
+            "skill_id": "ch6_ratio",
+            "chapter_id": "ch6",
+            "user_answer": "15",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 10:05:00"
+          },
+          {
+            "question_id": "q0242",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-21 10:06:00"
+          },
+          {
+            "question_id": "q0069",
+            "skill_id": "ch2_div",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-21 10:07:00"
+          },
+          {
+            "question_id": "q0087",
+            "skill_id": "ch3_review",
+            "chapter_id": "ch3",
+            "user_answer": "9",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 10:08:00"
+          },
+          {
+            "question_id": "q0171",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 10:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-22 10:00:00",
+        "finished_at": "2026-11-22 10:20:00",
+        "answers": [
+          {
+            "question_id": "q0215",
+            "skill_id": "ch6_stat",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 10:00:00"
+          },
+          {
+            "question_id": "q0133",
+            "skill_id": "ch4_rotate",
+            "chapter_id": "ch4",
+            "user_answer": "(0,1)",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 10:01:00"
+          },
+          {
+            "question_id": "q0010",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "57",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 10:02:00"
+          },
+          {
+            "question_id": "q0116",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "4",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 10:03:00"
+          },
+          {
+            "question_id": "q0202",
+            "skill_id": "ch6_percent",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 10:04:00"
+          },
+          {
+            "question_id": "q0235",
+            "skill_id": "ch7_trunc",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 10:05:00"
+          },
+          {
+            "question_id": "q0060",
+            "skill_id": "ch2_mul",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 10:06:00"
+          },
+          {
+            "question_id": "q0102",
+            "skill_id": "ch3_div_nat",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 10:07:00"
+          },
+          {
+            "question_id": "q0170",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 10:08:00"
+          },
+          {
+            "question_id": "q0144",
+            "skill_id": "ch4_coord",
+            "chapter_id": "ch4",
+            "user_answer": "(-3,-2)",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-22 10:09:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "first_name": "زهرا",
+    "last_name": "احمدی",
+    "class_name": "ششم الف",
+    "stars": 18,
+    "history": [
+      {
+        "mode": "diagnostic",
+        "chapter_id": null,
+        "started_at": "2026-11-20 11:00:00",
+        "finished_at": "2026-11-20 11:20:00",
+        "answers": [
+          {
+            "question_id": "q0235",
+            "skill_id": "ch7_trunc",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 11:00:00"
+          },
+          {
+            "question_id": "q0137",
+            "skill_id": "ch4_rotate",
+            "chapter_id": "ch4",
+            "user_answer": "(1,-4)",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-20 11:01:00"
+          },
+          {
+            "question_id": "q0119",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 11:02:00"
+          },
+          {
+            "question_id": "q0153",
+            "skill_id": "ch4_combo",
+            "chapter_id": "ch4",
+            "user_answer": "(-7,2)",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 11:03:00"
+          },
+          {
+            "question_id": "q0046",
+            "skill_id": "ch2_add",
+            "chapter_id": "ch2",
+            "user_answer": "3/5",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 11:04:00"
+          },
+          {
+            "question_id": "q0077",
+            "skill_id": "ch2_calc",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 11:05:00"
+          },
+          {
+            "question_id": "q0198",
+            "skill_id": "ch6_percent",
+            "chapter_id": "ch6",
+            "user_answer": "100",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 11:06:00"
+          },
+          {
+            "question_id": "q0169",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "40",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 11:07:00"
+          },
+          {
+            "question_id": "q0238",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 11:08:00"
+          },
+          {
+            "question_id": "q0184",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 11:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-21 11:00:00",
+        "finished_at": "2026-11-21 11:20:00",
+        "answers": [
+          {
+            "question_id": "q0129",
+            "skill_id": "ch4_center",
+            "chapter_id": "ch4",
+            "user_answer": "(-7,-1)",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 11:00:00"
+          },
+          {
+            "question_id": "q0023",
+            "skill_id": "ch1_place",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-21 11:01:00"
+          },
+          {
+            "question_id": "q0203",
+            "skill_id": "ch6_percent",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 11:02:00"
+          },
+          {
+            "question_id": "q0006",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 11:03:00"
+          },
+          {
+            "question_id": "q0243",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "10",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 11:04:00"
+          },
+          {
+            "question_id": "q0181",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "60",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 11:05:00"
+          },
+          {
+            "question_id": "q0045",
+            "skill_id": "ch2_add",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 11:06:00"
+          },
+          {
+            "question_id": "q0222",
+            "skill_id": "ch7_round",
+            "chapter_id": "ch7",
+            "user_answer": "3.5",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 11:07:00"
+          },
+          {
+            "question_id": "q0143",
+            "skill_id": "ch4_coord",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-21 11:08:00"
+          },
+          {
+            "question_id": "q0063",
+            "skill_id": "ch2_div",
+            "chapter_id": "ch2",
+            "user_answer": "3/2",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 11:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-22 11:00:00",
+        "finished_at": "2026-11-22 11:20:00",
+        "answers": [
+          {
+            "question_id": "q0084",
+            "skill_id": "ch3_review",
+            "chapter_id": "ch3",
+            "user_answer": "0.95",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-22 11:00:00"
+          },
+          {
+            "question_id": "q0216",
+            "skill_id": "ch6_stat",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 11:01:00"
+          },
+          {
+            "question_id": "q0073",
+            "skill_id": "ch2_calc",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 11:02:00"
+          },
+          {
+            "question_id": "q0202",
+            "skill_id": "ch6_percent",
+            "chapter_id": "ch6",
+            "user_answer": "10",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 11:03:00"
+          },
+          {
+            "question_id": "q0191",
+            "skill_id": "ch6_ratio",
+            "chapter_id": "ch6",
+            "user_answer": "10",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 11:04:00"
+          },
+          {
+            "question_id": "q0037",
+            "skill_id": "ch1_integer",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 11:05:00"
+          },
+          {
+            "question_id": "q0047",
+            "skill_id": "ch2_add",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 11:06:00"
+          },
+          {
+            "question_id": "q0094",
+            "skill_id": "ch3_mul",
+            "chapter_id": "ch3",
+            "user_answer": "3",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 11:07:00"
+          },
+          {
+            "question_id": "q0012",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "68",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 11:08:00"
+          },
+          {
+            "question_id": "q0187",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-22 11:09:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "first_name": "رضا",
+    "last_name": "کریمی",
+    "class_name": "ششم الف",
+    "stars": 25,
+    "history": [
+      {
+        "mode": "diagnostic",
+        "chapter_id": null,
+        "started_at": "2026-11-20 12:00:00",
+        "finished_at": "2026-11-20 12:20:00",
+        "answers": [
+          {
+            "question_id": "q0085",
+            "skill_id": "ch3_review",
+            "chapter_id": "ch3",
+            "user_answer": "5.9",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-20 12:00:00"
+          },
+          {
+            "question_id": "q0062",
+            "skill_id": "ch2_div",
+            "chapter_id": "ch2",
+            "user_answer": "2",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-20 12:01:00"
+          },
+          {
+            "question_id": "q0146",
+            "skill_id": "ch4_combo",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 12:02:00"
+          },
+          {
+            "question_id": "q0035",
+            "skill_id": "ch1_integer",
+            "chapter_id": "ch1",
+            "user_answer": "2",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 12:03:00"
+          },
+          {
+            "question_id": "q0175",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "3.14",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-20 12:04:00"
+          },
+          {
+            "question_id": "q0229",
+            "skill_id": "ch7_round",
+            "chapter_id": "ch7",
+            "user_answer": "6.3",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 12:05:00"
+          },
+          {
+            "question_id": "q0195",
+            "skill_id": "ch6_ratio",
+            "chapter_id": "ch6",
+            "user_answer": "15",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 12:06:00"
+          },
+          {
+            "question_id": "q0022",
+            "skill_id": "ch1_place",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 12:07:00"
+          },
+          {
+            "question_id": "q0076",
+            "skill_id": "ch2_calc",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 12:08:00"
+          },
+          {
+            "question_id": "q0105",
+            "skill_id": "ch3_div_nat",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 12:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-21 12:00:00",
+        "finished_at": "2026-11-21 12:20:00",
+        "answers": [
+          {
+            "question_id": "q0148",
+            "skill_id": "ch4_combo",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 12:00:00"
+          },
+          {
+            "question_id": "q0085",
+            "skill_id": "ch3_review",
+            "chapter_id": "ch3",
+            "user_answer": "5.9",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 12:01:00"
+          },
+          {
+            "question_id": "q0186",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-21 12:02:00"
+          },
+          {
+            "question_id": "q0007",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "45",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 12:03:00"
+          },
+          {
+            "question_id": "q0157",
+            "skill_id": "ch5_length",
+            "chapter_id": "ch5",
+            "user_answer": "30",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 12:04:00"
+          },
+          {
+            "question_id": "q0223",
+            "skill_id": "ch7_round",
+            "chapter_id": "ch7",
+            "user_answer": "12",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 12:05:00"
+          },
+          {
+            "question_id": "q0172",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "154",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 12:06:00"
+          },
+          {
+            "question_id": "q0245",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "75",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 12:07:00"
+          },
+          {
+            "question_id": "q0112",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "3",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 12:08:00"
+          },
+          {
+            "question_id": "q0060",
+            "skill_id": "ch2_mul",
+            "chapter_id": "ch2",
+            "user_answer": "1/10",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 12:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-22 12:00:00",
+        "finished_at": "2026-11-22 12:20:00",
+        "answers": [
+          {
+            "question_id": "q0186",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-22 12:00:00"
+          },
+          {
+            "question_id": "q0218",
+            "skill_id": "ch6_stat",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 12:01:00"
+          },
+          {
+            "question_id": "q0126",
+            "skill_id": "ch4_center",
+            "chapter_id": "ch4",
+            "user_answer": "(-1,-4)",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 12:02:00"
+          },
+          {
+            "question_id": "q0115",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "6",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 12:03:00"
+          },
+          {
+            "question_id": "q0002",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "15",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-22 12:04:00"
+          },
+          {
+            "question_id": "q0143",
+            "skill_id": "ch4_coord",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-22 12:05:00"
+          },
+          {
+            "question_id": "q0178",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 12:06:00"
+          },
+          {
+            "question_id": "q0226",
+            "skill_id": "ch7_round",
+            "chapter_id": "ch7",
+            "user_answer": "0.5",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 12:07:00"
+          },
+          {
+            "question_id": "q0092",
+            "skill_id": "ch3_mul",
+            "chapter_id": "ch3",
+            "user_answer": "3",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 12:08:00"
+          },
+          {
+            "question_id": "q0167",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 12:09:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "first_name": "سارا",
+    "last_name": "حسینی",
+    "class_name": "ششم الف",
+    "stars": 15,
+    "history": [
+      {
+        "mode": "diagnostic",
+        "chapter_id": null,
+        "started_at": "2026-11-20 13:00:00",
+        "finished_at": "2026-11-20 13:20:00",
+        "answers": [
+          {
+            "question_id": "q0133",
+            "skill_id": "ch4_rotate",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 13:00:00"
+          },
+          {
+            "question_id": "q0035",
+            "skill_id": "ch1_integer",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 13:01:00"
+          },
+          {
+            "question_id": "q0128",
+            "skill_id": "ch4_center",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 13:02:00"
+          },
+          {
+            "question_id": "q0228",
+            "skill_id": "ch7_round",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 13:03:00"
+          },
+          {
+            "question_id": "q0150",
+            "skill_id": "ch4_combo",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 13:04:00"
+          },
+          {
+            "question_id": "q0167",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "12",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 13:05:00"
+          },
+          {
+            "question_id": "q0074",
+            "skill_id": "ch2_calc",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 13:06:00"
+          },
+          {
+            "question_id": "q0172",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 13:07:00"
+          },
+          {
+            "question_id": "q0112",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "3",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-20 13:08:00"
+          },
+          {
+            "question_id": "q0012",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 13:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-21 13:00:00",
+        "finished_at": "2026-11-21 13:20:00",
+        "answers": [
+          {
+            "question_id": "q0117",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "4",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 13:00:00"
+          },
+          {
+            "question_id": "q0039",
+            "skill_id": "ch1_integer",
+            "chapter_id": "ch1",
+            "user_answer": "16",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 13:01:00"
+          },
+          {
+            "question_id": "q0069",
+            "skill_id": "ch2_div",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-21 13:02:00"
+          },
+          {
+            "question_id": "q0105",
+            "skill_id": "ch3_div_nat",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 13:03:00"
+          },
+          {
+            "question_id": "q0188",
+            "skill_id": "ch6_ratio",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 13:04:00"
+          },
+          {
+            "question_id": "q0240",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "20",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 13:05:00"
+          },
+          {
+            "question_id": "q0164",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "24",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 13:06:00"
+          },
+          {
+            "question_id": "q0086",
+            "skill_id": "ch3_review",
+            "chapter_id": "ch3",
+            "user_answer": "6",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 13:07:00"
+          },
+          {
+            "question_id": "q0233",
+            "skill_id": "ch7_trunc",
+            "chapter_id": "ch7",
+            "user_answer": "40",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 13:08:00"
+          },
+          {
+            "question_id": "q0208",
+            "skill_id": "ch6_money",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-21 13:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-22 13:00:00",
+        "finished_at": "2026-11-22 13:20:00",
+        "answers": [
+          {
+            "question_id": "q0034",
+            "skill_id": "ch1_integer",
+            "chapter_id": "ch1",
+            "user_answer": "-3",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 13:00:00"
+          },
+          {
+            "question_id": "q0219",
+            "skill_id": "ch6_stat",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 13:01:00"
+          },
+          {
+            "question_id": "q0079",
+            "skill_id": "ch2_calc",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 13:02:00"
+          },
+          {
+            "question_id": "q0167",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 13:03:00"
+          },
+          {
+            "question_id": "q0172",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 13:04:00"
+          },
+          {
+            "question_id": "q0053",
+            "skill_id": "ch2_mul",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 13:05:00"
+          },
+          {
+            "question_id": "q0070",
+            "skill_id": "ch2_div",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 13:06:00"
+          },
+          {
+            "question_id": "q0012",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 13:07:00"
+          },
+          {
+            "question_id": "q0192",
+            "skill_id": "ch6_ratio",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 13:08:00"
+          },
+          {
+            "question_id": "q0209",
+            "skill_id": "ch6_money",
+            "chapter_id": "ch6",
+            "user_answer": "60000",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 13:09:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "first_name": "امیر",
+    "last_name": "رضایی",
+    "class_name": "ششم الف",
+    "stars": 20,
+    "history": [
+      {
+        "mode": "diagnostic",
+        "chapter_id": null,
+        "started_at": "2026-11-20 14:00:00",
+        "finished_at": "2026-11-20 14:20:00",
+        "answers": [
+          {
+            "question_id": "q0175",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 14:00:00"
+          },
+          {
+            "question_id": "q0226",
+            "skill_id": "ch7_round",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 14:01:00"
+          },
+          {
+            "question_id": "q0210",
+            "skill_id": "ch6_money",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 14:02:00"
+          },
+          {
+            "question_id": "q0083",
+            "skill_id": "ch3_review",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 14:03:00"
+          },
+          {
+            "question_id": "q0167",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "12",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 14:04:00"
+          },
+          {
+            "question_id": "q0073",
+            "skill_id": "ch2_calc",
+            "chapter_id": "ch2",
+            "user_answer": "3/8",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-20 14:05:00"
+          },
+          {
+            "question_id": "q0041",
+            "skill_id": "ch1_integer",
+            "chapter_id": "ch1",
+            "user_answer": "-9",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 14:06:00"
+          },
+          {
+            "question_id": "q0009",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 14:07:00"
+          },
+          {
+            "question_id": "q0161",
+            "skill_id": "ch5_length",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 14:08:00"
+          },
+          {
+            "question_id": "q0186",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "10",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-20 14:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-21 14:00:00",
+        "finished_at": "2026-11-21 14:20:00",
+        "answers": [
+          {
+            "question_id": "q0108",
+            "skill_id": "ch3_div_nat",
+            "chapter_id": "ch3",
+            "user_answer": "0.8",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 14:00:00"
+          },
+          {
+            "question_id": "q0097",
+            "skill_id": "ch3_mul",
+            "chapter_id": "ch3",
+            "user_answer": "0.64",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 14:01:00"
+          },
+          {
+            "question_id": "q0019",
+            "skill_id": "ch1_place",
+            "chapter_id": "ch1",
+            "user_answer": "۹",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-21 14:02:00"
+          },
+          {
+            "question_id": "q0227",
+            "skill_id": "ch7_round",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 14:03:00"
+          },
+          {
+            "question_id": "q0131",
+            "skill_id": "ch4_rotate",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-21 14:04:00"
+          },
+          {
+            "question_id": "q0125",
+            "skill_id": "ch4_center",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 14:05:00"
+          },
+          {
+            "question_id": "q0168",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "45",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 14:06:00"
+          },
+          {
+            "question_id": "q0215",
+            "skill_id": "ch6_stat",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 14:07:00"
+          },
+          {
+            "question_id": "q0010",
+            "skill_id": "ch1_pattern",
+            "chapter_id": "ch1",
+            "user_answer": "57",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 14:08:00"
+          },
+          {
+            "question_id": "q0244",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-21 14:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-22 14:00:00",
+        "finished_at": "2026-11-22 14:20:00",
+        "answers": [
+          {
+            "question_id": "q0028",
+            "skill_id": "ch1_divis",
+            "chapter_id": "ch1",
+            "user_answer": "بله",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 14:00:00"
+          },
+          {
+            "question_id": "q0182",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "65",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-22 14:01:00"
+          },
+          {
+            "question_id": "q0220",
+            "skill_id": "ch6_stat",
+            "chapter_id": "ch6",
+            "user_answer": "40",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 14:02:00"
+          },
+          {
+            "question_id": "q0176",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "314",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 14:03:00"
+          },
+          {
+            "question_id": "q0209",
+            "skill_id": "ch6_money",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 14:04:00"
+          },
+          {
+            "question_id": "q0152",
+            "skill_id": "ch4_combo",
+            "chapter_id": "ch4",
+            "user_answer": "(0,3)",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 14:05:00"
+          },
+          {
+            "question_id": "q0156",
+            "skill_id": "ch5_length",
+            "chapter_id": "ch5",
+            "user_answer": "36",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-22 14:06:00"
+          },
+          {
+            "question_id": "q0145",
+            "skill_id": "ch4_coord",
+            "chapter_id": "ch4",
+            "user_answer": "(2,5)",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-22 14:07:00"
+          },
+          {
+            "question_id": "q0171",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 14:08:00"
+          },
+          {
+            "question_id": "q0119",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "6",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 14:09:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "first_name": "نیلوفر",
+    "last_name": "موسوی",
+    "class_name": "ششم الف",
+    "stars": 30,
+    "history": [
+      {
+        "mode": "diagnostic",
+        "chapter_id": null,
+        "started_at": "2026-11-20 15:00:00",
+        "finished_at": "2026-11-20 15:20:00",
+        "answers": [
+          {
+            "question_id": "q0151",
+            "skill_id": "ch4_combo",
+            "chapter_id": "ch4",
+            "user_answer": "(-6,5)",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 15:00:00"
+          },
+          {
+            "question_id": "q0050",
+            "skill_id": "ch2_add",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 15:01:00"
+          },
+          {
+            "question_id": "q0017",
+            "skill_id": "ch1_place",
+            "chapter_id": "ch1",
+            "user_answer": "۳",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-20 15:02:00"
+          },
+          {
+            "question_id": "q0157",
+            "skill_id": "ch5_length",
+            "chapter_id": "ch5",
+            "user_answer": "30",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-20 15:03:00"
+          },
+          {
+            "question_id": "q0213",
+            "skill_id": "ch6_money",
+            "chapter_id": "ch6",
+            "user_answer": "30000",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-20 15:04:00"
+          },
+          {
+            "question_id": "q0180",
+            "skill_id": "ch5_angle",
+            "chapter_id": "ch5",
+            "user_answer": "50",
+            "correct": true,
+            "level": "آسان",
+            "answered_at": "2026-11-20 15:05:00"
+          },
+          {
+            "question_id": "q0194",
+            "skill_id": "ch6_ratio",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-20 15:06:00"
+          },
+          {
+            "question_id": "q0145",
+            "skill_id": "ch4_coord",
+            "chapter_id": "ch4",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-20 15:07:00"
+          },
+          {
+            "question_id": "q0137",
+            "skill_id": "ch4_rotate",
+            "chapter_id": "ch4",
+            "user_answer": "(1,-4)",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-20 15:08:00"
+          },
+          {
+            "question_id": "q0178",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-20 15:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-21 15:00:00",
+        "finished_at": "2026-11-21 15:20:00",
+        "answers": [
+          {
+            "question_id": "q0194",
+            "skill_id": "ch6_ratio",
+            "chapter_id": "ch6",
+            "user_answer": "21",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 15:00:00"
+          },
+          {
+            "question_id": "q0131",
+            "skill_id": "ch4_rotate",
+            "chapter_id": "ch4",
+            "user_answer": "(-3,-4)",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 15:01:00"
+          },
+          {
+            "question_id": "q0175",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "3.14",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 15:02:00"
+          },
+          {
+            "question_id": "q0149",
+            "skill_id": "ch4_combo",
+            "chapter_id": "ch4",
+            "user_answer": "(-1,4)",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 15:03:00"
+          },
+          {
+            "question_id": "q0092",
+            "skill_id": "ch3_mul",
+            "chapter_id": "ch3",
+            "user_answer": "3",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 15:04:00"
+          },
+          {
+            "question_id": "q0066",
+            "skill_id": "ch2_div",
+            "chapter_id": "ch2",
+            "user_answer": "2",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-21 15:05:00"
+          },
+          {
+            "question_id": "q0057",
+            "skill_id": "ch2_mul",
+            "chapter_id": "ch2",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 15:06:00"
+          },
+          {
+            "question_id": "q0109",
+            "skill_id": "ch3_div_nat",
+            "chapter_id": "ch3",
+            "user_answer": "2.1",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 15:07:00"
+          },
+          {
+            "question_id": "q0167",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "12",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 15:08:00"
+          },
+          {
+            "question_id": "q0030",
+            "skill_id": "ch1_divis",
+            "chapter_id": "ch1",
+            "user_answer": "بله",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-21 15:09:00"
+          }
+        ]
+      },
+      {
+        "mode": "practice",
+        "chapter_id": null,
+        "started_at": "2026-11-22 15:00:00",
+        "finished_at": "2026-11-22 15:20:00",
+        "answers": [
+          {
+            "question_id": "q0175",
+            "skill_id": "ch5_circle",
+            "chapter_id": "ch5",
+            "user_answer": "3.14",
+            "correct": true,
+            "level": "سخت",
+            "answered_at": "2026-11-22 15:00:00"
+          },
+          {
+            "question_id": "q0167",
+            "skill_id": "ch5_volume",
+            "chapter_id": "ch5",
+            "user_answer": "12",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 15:01:00"
+          },
+          {
+            "question_id": "q0045",
+            "skill_id": "ch2_add",
+            "chapter_id": "ch2",
+            "user_answer": "1/2",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 15:02:00"
+          },
+          {
+            "question_id": "q0106",
+            "skill_id": "ch3_div_nat",
+            "chapter_id": "ch3",
+            "user_answer": "0.4",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 15:03:00"
+          },
+          {
+            "question_id": "q0237",
+            "skill_id": "ch7_trunc",
+            "chapter_id": "ch7",
+            "user_answer": "6.2",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 15:04:00"
+          },
+          {
+            "question_id": "q0125",
+            "skill_id": "ch4_center",
+            "chapter_id": "ch4",
+            "user_answer": "(-3,0)",
+            "correct": true,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 15:05:00"
+          },
+          {
+            "question_id": "q0112",
+            "skill_id": "ch3_div_dec",
+            "chapter_id": "ch3",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 15:06:00"
+          },
+          {
+            "question_id": "q0240",
+            "skill_id": "ch7_measure",
+            "chapter_id": "ch7",
+            "user_answer": "0",
+            "correct": false,
+            "level": "آسان",
+            "answered_at": "2026-11-22 15:07:00"
+          },
+          {
+            "question_id": "q0214",
+            "skill_id": "ch6_stat",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "متوسط",
+            "answered_at": "2026-11-22 15:08:00"
+          },
+          {
+            "question_id": "q0208",
+            "skill_id": "ch6_money",
+            "chapter_id": "ch6",
+            "user_answer": "0",
+            "correct": false,
+            "level": "سخت",
+            "answered_at": "2026-11-22 15:09:00"
+          }
+        ]
+      }
+    ]
+  }
+]

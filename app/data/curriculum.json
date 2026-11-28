@@ -1,0 +1,82 @@
+{
+  "grade": "ششم",
+  "subject": "ریاضی",
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "عدد و الگوهای عددی",
+      "order": 1,
+      "skills": [
+        {"id": "ch1_pattern", "title": "الگوهای عددی"},
+        {"id": "ch1_place", "title": "عددنویسی"},
+        {"id": "ch1_divis", "title": "بخش‌پذیری"},
+        {"id": "ch1_integer", "title": "اعداد صحیح"}
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "کسر",
+      "order": 2,
+      "skills": [
+        {"id": "ch2_add", "title": "جمع و تفریق کسرها"},
+        {"id": "ch2_mul", "title": "ضرب کسرها"},
+        {"id": "ch2_div", "title": "تقسیم کسرها"},
+        {"id": "ch2_calc", "title": "محاسبات با کسر"}
+      ]
+    },
+    {
+      "id": "ch3",
+      "title": "اعداد اعشاری",
+      "order": 3,
+      "skills": [
+        {"id": "ch3_review", "title": "یادآوری اعشار"},
+        {"id": "ch3_mul", "title": "ضرب اعداد اعشاری"},
+        {"id": "ch3_div_nat", "title": "تقسیم اعشار بر طبیعی"},
+        {"id": "ch3_div_dec", "title": "تقسیم بر عدد اعشاری"}
+      ]
+    },
+    {
+      "id": "ch4",
+      "title": "تقارن و مختصات",
+      "order": 4,
+      "skills": [
+        {"id": "ch4_center", "title": "مرکز تقارن"},
+        {"id": "ch4_rotate", "title": "دوران"},
+        {"id": "ch4_coord", "title": "محورهای مختصات"},
+        {"id": "ch4_combo", "title": "تقارن و مختصات"}
+      ]
+    },
+    {
+      "id": "ch5",
+      "title": "اندازه‌گیری",
+      "order": 5,
+      "skills": [
+        {"id": "ch5_length", "title": "طول و سطح"},
+        {"id": "ch5_volume", "title": "حجم و جرم"},
+        {"id": "ch5_circle", "title": "مساحت دایره"},
+        {"id": "ch5_angle", "title": "خط و زاویه"}
+      ]
+    },
+    {
+      "id": "ch6",
+      "title": "تناسب و درصد",
+      "order": 6,
+      "skills": [
+        {"id": "ch6_ratio", "title": "کسر، نسبت و تناسب"},
+        {"id": "ch6_percent", "title": "درصد"},
+        {"id": "ch6_money", "title": "کاربرد درصد در محاسبات مالی"},
+        {"id": "ch6_stat", "title": "کاربرد درصد در آمار"}
+      ]
+    },
+    {
+      "id": "ch7",
+      "title": "تقریب",
+      "order": 7,
+      "skills": [
+        {"id": "ch7_round", "title": "گرد کردن"},
+        {"id": "ch7_trunc", "title": "قطع کردن"},
+        {"id": "ch7_measure", "title": "اندازه‌گیری و محاسبات تقریبی"}
+      ]
+    }
+  ]
+}

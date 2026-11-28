@@ -1,0 +1,155 @@
+import json
+import os
+import sys
+import random
+from datetime import datetime
+
+import arabic_reshaper
+from bidi.algorithm import get_display
+
+
+def _base_dir():
+    if getattr(sys, 'frozen', False):
+        return getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _writable_dir():
+    if getattr(sys, 'frozen', False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+BASE_DIR = _base_dir()
+WRITE_DIR = _writable_dir()
+DATA_DIR = os.path.join(BASE_DIR, 'app', 'data')
+ASSETS_DIR = os.path.join(BASE_DIR, 'assets')
+FONT_PATH = os.path.join(ASSETS_DIR, 'fonts', 'Vazirmatn-Regular.ttf')
+LOGO_PATH = os.path.join(ASSETS_DIR, 'logo.png')
+ICON_PATH = os.path.join(ASSETS_DIR, 'app.ico')
+DB_PATH = os.path.join(WRITE_DIR, 'app', 'data', 'riaziyar.db') if not getattr(sys, 'frozen', False) else os.path.join(WRITE_DIR, 'riaziyar.db')
+CREDIT_TEXT = (
+    'این محصول حاصل تلاش معلم کلاس ششم مدرسه شهید نیک‌نژاد '
+    'ناحیه ۴ کرج، نیما اورنگی تهیه شده است.'
+)
+
+
+def fa(text):
+    if text is None:
+        return ''
+    text = str(text)
+    try:
+        return get_display(arabic_reshaper.reshape(text))
+    except Exception:
+        return text
+
+
+def to_fa_digits(value):
+    en = '0123456789'
+    fa_digits = '۰۱۲۳۴۵۶۷۸۹'
+    result = str(value)
+    for i, d in enumerate(en):
+        result = result.replace(d, fa_digits[i])
+    return result
+
+
+def load_json(name):
+    path = os.path.join(DATA_DIR, name)
+    with open(path, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+
+def save_json(name, data):
+    path = os.path.join(DATA_DIR, name)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def now_str():
+    return datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+
+def gregorian_to_jalali(gy, gm, gd):
+    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+    if gy > 1600:
+        jy = 979
+        gy -= 1600
+    else:
+        jy = 0
+        gy -= 621
+    gy2 = gy + 1 if gm > 2 else gy
+    days = 365 * gy + (gy2 + 3) // 4 - (gy2 + 99) // 100 + (gy2 + 399) // 400 - 80 + gd + g_d_m[gm - 1]
+    jy += 33 * (days // 12053)
+    days %= 12053
+    jy += 4 * (days // 1461)
+    days %= 1461
+    if days > 365:
+        jy += (days - 1) // 365
+        days = (days - 1) % 365
+    if days < 186:
+        jm = 1 + days // 31
+        jd = 1 + days % 31
+    else:
+        jm = 7 + (days - 186) // 30
+        jd = 1 + (days - 186) % 30
+    return jy, jm, jd
+
+
+def fa_today():
+    now = datetime.now()
+    jy, jm, jd = gregorian_to_jalali(now.year, now.month, now.day)
+    return to_fa_digits(f'{jy}/{jm:02d}/{jd:02d}')
+
+
+def normalize_answer(value):
+    if value is None:
+        return ''
+    text = str(value).strip()
+    text = text.replace('ي', 'ی').replace('ك', 'ک')
+    text = text.replace(' ', '').replace('،', ',').replace('٫', '.')
+    fa_digits = '۰۱۲۳۴۵۶۷۸۹'
+    en = '0123456789'
+    for i, d in enumerate(fa_digits):
+        text = text.replace(d, en[i])
+    return text
+
+
+def answers_match(user_answer, correct_answer):
+    u = normalize_answer(user_answer)
+    c = normalize_answer(correct_answer)
+    if u == c:
+        return True
+    try:
+        return abs(float(u) - float(c)) < 1e-6
+    except Exception:
+        return False
+
+
+def mastery_label(score):
+    if score < 0.5:
+        return 'ضعیف'
+    if score < 0.8:
+        return 'متوسط'
+    return 'قوی'
+
+
+def practice_count_for_score(score):
+    if score < 0.5:
+        return 15
+    if score < 0.8:
+        return 8
+    return 3
+
+
+def pick_unique(items, count):
+    items = list(items)
+    random.shuffle(items)
+    return items[:min(count, len(items))]
+
+
+def level_weight(level):
+    if level == 'آسان':
+        return 1.0
+    if level == 'سخت':
+        return 1.4
+    return 1.2
