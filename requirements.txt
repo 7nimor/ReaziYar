@@ -1,5 +1,6 @@
-customtkinter
+flask
 pillow
 arabic-reshaper
 python-bidi
 pyinstaller
+customtkinter
