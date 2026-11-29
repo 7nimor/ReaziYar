@@ -3,4 +3,5 @@ pillow
 arabic-reshaper
 python-bidi
 pyinstaller
-PySide6
+PySide6-Essentials
+shiboken6
