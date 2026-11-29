@@ -19,7 +19,6 @@ from PySide6.QtWidgets import QLabel
 from PySide6.QtWidgets import QProgressBar
 from PySide6.QtWidgets import QVBoxLayout
 from PySide6.QtWidgets import QWidget
-from PySide6.QtWebEngineWidgets import QWebEngineView
 
 from app.helper import ICON_PATH
 
@@ -97,14 +96,22 @@ def main():
     qt.processEvents()
     port = free_port()
     server_holder = start_server(port)
-    view = QWebEngineView()
-    view.setWindowTitle('ریاضی‌یار ششم')
-    view.resize(1180, 760)
-    view.setMinimumSize(1000, 680)
-    if os.path.exists(ICON_PATH):
-        view.setWindowIcon(QIcon(ICON_PATH))
+    view_holder = {'view': None, 'connected': False}
+
+    def build_view():
+        if view_holder['view'] is None:
+            from PySide6.QtWebEngineWidgets import QWebEngineView
+            view = QWebEngineView()
+            view.setWindowTitle('ریاضی‌یار ششم')
+            view.resize(1180, 760)
+            view.setMinimumSize(1000, 680)
+            if os.path.exists(ICON_PATH):
+                view.setWindowIcon(QIcon(ICON_PATH))
+            view_holder['view'] = view
+        return view_holder['view']
 
     def on_loaded(ok):
+        view = build_view()
         if ok:
             view.show()
             splash.close()
@@ -113,7 +120,10 @@ def main():
 
     def load_when_ready():
         if is_port_ready(port):
-            view.loadFinished.connect(on_loaded)
+            view = build_view()
+            if not view_holder['connected']:
+                view.loadFinished.connect(on_loaded)
+                view_holder['connected'] = True
             view.setUrl(QUrl(f'http://127.0.0.1:{port}/'))
             return
         QTimer.singleShot(70, load_when_ready)
