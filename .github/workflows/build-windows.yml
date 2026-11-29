@@ -22,8 +22,15 @@ jobs:
           pip install -r requirements.txt
       - name: Build app EXE
         run: pyinstaller --noconfirm build_exe.spec
-      - name: Build Setup EXE
-        run: pyinstaller --noconfirm build_setup.spec
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Build native Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "${env:ProgramFiles}\Inno Setup 6\ISCC.exe" }
+          & $iscc installer\riaziyar.iss
+          if (-not (Test-Path "dist\Riaziyar-Setup.exe")) { throw "Setup exe missing" }
       - name: Upload Setup EXE
         uses: actions/upload-artifact@v4
         with:
@@ -39,7 +46,13 @@ jobs:
         with:
           tag_name: windows-latest
           name: Riaziyar Windows
-          body: فایل نصب برای دانش‌آموز — فقط Riaziyar-Setup.exe
+          body: |
+            نصب‌کننده رسمی ویندوز (Inno Setup)
+
+            فقط این فایل را به دانش‌آموز بده:
+            Riaziyar-Setup.exe
+
+            نیازی به نصب پایتون نیست.
           files: |
             dist/Riaziyar-Setup.exe
             dist/Riaziyar.exe

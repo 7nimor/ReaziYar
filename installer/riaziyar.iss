@@ -1,15 +1,17 @@
-#define MyAppName "ریاضی‌یار ششم"
+#define MyAppName "Riaziyar"
+#define MyAppNameFa "ریاضی‌یار ششم"
 #define MyAppVersion "1.0"
-#define MyAppPublisher "نیما اورنگی"
+#define MyAppPublisher "Nima Orangui"
 #define MyAppExeName "Riaziyar.exe"
 
 [Setup]
 AppId={{A7C3E2F1-9B4D-4E8A-91C2-6D5F0B8A1E33}
-AppName={#MyAppName}
+AppName={#MyAppNameFa}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={autopf}\Riaziyar
-DefaultGroupName={#MyAppName}
+AppPublisherURL=https://github.com/7nimor/ReaziYar
+DefaultDirName={localappdata}\Riaziyar
+DefaultGroupName={#MyAppNameFa}
 DisableProgramGroupPage=yes
 OutputDir=..\dist
 OutputBaseFilename=Riaziyar-Setup
@@ -18,25 +20,29 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
+WizardSizePercent=120
 InfoBeforeFile=about-fa.txt
 PrivilegesRequired=lowest
 ArchitecturesInstallIn64BitMode=x64compatible
+DisableWelcomePage=no
+AllowNoIcons=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "ایجاد میانبر روی دسکتاپ"; GroupDescription: "میانبرها:"; Flags: checkedonce
+Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional icons:"; Flags: checkedonce
 
 [Files]
 Source: "..\dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{group}\{#MyAppNameFa}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{group}\Uninstall {#MyAppNameFa}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\{#MyAppNameFa}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "اجرای ریاضی‌یار"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Description: "Launch Riaziyar"; Flags: nowait postinstall skipifsilent
 
 [Code]
 function InitializeSetup(): Boolean;

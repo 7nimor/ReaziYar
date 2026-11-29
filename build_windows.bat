@@ -3,18 +3,13 @@ chcp 65001 >nul
 cd /d %~dp0
 
 echo ================================
-echo  ساخت نصب‌کننده ریاضی‌یار ششم
-echo  (فقط برای سازنده - یک‌بار روی ویندوز)
+echo  ساخت نصب‌کننده رسمی ویندوز
+echo  (Inno Setup - مثل بقیه برنامه‌ها)
 echo ================================
-echo.
-echo دانش‌آموز فقط فایل نهایی Riaziyar-Setup.exe را می‌گیرد.
-echo داخل آن همه پیش‌نیازها هست؛ پایتون جدا لازم نیست.
-echo.
 
 where python >nul 2>nul
 if errorlevel 1 (
-  echo روی این سیستم سازنده، Python لازم است تا Setup ساخته شود.
-  echo دانش‌آموزان Python لازم ندارند.
+  echo Python لازم است فقط روی سیستم سازنده.
   pause
   exit /b 1
 )
@@ -27,7 +22,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 
 echo.
-echo [1/2] ساخت برنامه کامل Riaziyar.exe ...
+echo [1/2] ساخت Riaziyar.exe ...
 pyinstaller --noconfirm build_exe.spec
 if errorlevel 1 (
   echo ساخت برنامه ناموفق بود.
@@ -36,20 +31,27 @@ if errorlevel 1 (
 )
 
 echo.
-echo [2/2] ساخت نصب‌کننده Riaziyar-Setup.exe ...
-pyinstaller --noconfirm build_setup.spec
+echo [2/2] ساخت Setup با Inno Setup ...
+set ISCC=
+if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" set ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe
+if exist "%ProgramFiles%\Inno Setup 6\ISCC.exe" set ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe
+if "%ISCC%"=="" (
+  echo Inno Setup پیدا نشد.
+  echo از https://jrsoftware.org/isinfo.php نصب کن و دوباره اجرا کن.
+  pause
+  exit /b 1
+)
+
+"%ISCC%" installer\riaziyar.iss
 if errorlevel 1 (
-  echo ساخت نصب‌کننده ناموفق بود.
+  echo ساخت Setup ناموفق بود.
   pause
   exit /b 1
 )
 
 echo.
-echo ================================
 echo آماده برای دانش‌آموز:
 echo   dist\Riaziyar-Setup.exe
-echo ================================
-echo همین یک فایل را روی فلش بگذار.
-echo دانش‌آموز فقط روی آن دابل‌کلیک می‌کند و نصب می‌شود.
+echo این فایل نصب ویندوزی واقعی است (نه صفحه دست‌ساز).
 echo.
 pause
