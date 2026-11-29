@@ -8,7 +8,7 @@ if ROOT not in sys.path:
 from flask import Flask, redirect, render_template_string, request, session, url_for
 
 from app.db import Database
-from app.helper import answers_match, to_fa_digits
+from app.helper import answer_html, answers_match, to_fa_digits
 from app.models import Answer, Session, Star, Student
 from app.services.diagnostic import Diagnostic
 from app.services.mastery import Mastery
@@ -77,6 +77,11 @@ h2 { margin:0 0 8px; color:var(--text); }
 .weak { color:var(--weak); } .mid { color:var(--mid); } .strong { color:var(--strong); }
 input, select { font-family:inherit; font-size:16px; padding:10px 12px; border:1px solid #cfe6e8; border-radius:10px; }
 .q { font-size:24px; font-weight:700; margin:18px 0; line-height:1.7; }
+.math-line { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; font-size:28px; direction:ltr; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.15; }
+.frac > span:first-child { border-bottom:2px solid currentColor; padding:0 8px 3px; min-width:1.2em; text-align:center; }
+.frac > span:last-child { padding:3px 8px 0; min-width:1.2em; text-align:center; }
+.mop { display:inline-flex; align-items:center; padding:0 4px; font-weight:700; }
 .feedback { margin-top:12px; font-size:16px; }
 .ok { color:var(--strong); } .bad { color:var(--weak); }
 .feedback .ok, .feedback .bad { padding:8px 14px; border-radius:12px; }
@@ -689,7 +694,7 @@ def exam_answer():
         Star.add(sid, 1)
         session['exam_feedback'] = f'<span class="ok">⭐ آفرین! {q.get("feedback", "")}</span>'
     else:
-        session['exam_feedback'] = f'<span class="bad">🌱 پاسخ درست: {q["answer"]} — {q.get("feedback", "")}</span>'
+        session['exam_feedback'] = f'<span class="bad">🌱 پاسخ درست: {answer_html(q["answer"])} — {q.get("feedback", "")}</span>'
     i += 1
     session['exam_i'] = i
     if i >= len(questions):
@@ -883,7 +888,7 @@ def practice_answer():
         Star.add(sid, 2)
         session['prac_feedback'] = f'<span class="ok">🌟 عالی! {q.get("feedback", "")}</span>'
     else:
-        session['prac_feedback'] = f'<span class="bad">💪 پاسخ درست: {q["answer"]} — {q.get("feedback", "")}</span>'
+        session['prac_feedback'] = f'<span class="bad">💪 پاسخ درست: {answer_html(q["answer"])} — {q.get("feedback", "")}</span>'
     i += 1
     session['prac_i'] = i
     if i >= len(questions):

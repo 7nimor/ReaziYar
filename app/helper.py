@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 import random
 from datetime import datetime
@@ -64,6 +65,40 @@ def to_fa_digits(value):
     for i, d in enumerate(en):
         result = result.replace(d, fa_digits[i])
     return result
+
+
+def frac_html(num, den):
+    return (
+        f'<span class="frac"><span>{to_fa_digits(num)}</span>'
+        f'<span>{to_fa_digits(den)}</span></span>'
+    )
+
+
+def math_expr_html(expr):
+    text = str(expr)
+    text = re.sub(
+        r'(?<![\d.])(\d+)\s*/\s*(\d+)(?![\d.])',
+        lambda m: frac_html(m.group(1), m.group(2)),
+        text,
+    )
+    text = text.replace('×', '<span class="mop">×</span>')
+    text = text.replace('÷', '<span class="mop">÷</span>')
+    text = text.replace('+', '<span class="mop">+</span>')
+    text = text.replace(' - ', '<span class="mop">−</span>')
+    return text
+
+
+def answer_html(value):
+    text = str(value).strip()
+    if '/' in text and text.count('/') == 1:
+        a, b = text.split('/')
+        if a.strip().lstrip('-').isdigit() and b.strip().isdigit():
+            return frac_html(a.strip(), b.strip())
+    return to_fa_digits(text)
+
+
+def math_question(title, expr):
+    return f'{title}<div class="math-line">{math_expr_html(expr)}</div>'
 
 
 def load_json(name):

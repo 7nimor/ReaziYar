@@ -1,9 +1,14 @@
 import json
 import os
 import random
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 OUT = os.path.join(ROOT, 'app', 'data', 'questions.json')
+
+from app.helper import math_question
 
 random.seed(42)
 
@@ -82,7 +87,10 @@ def build():
         ('3/5', '1/10', '1/2', 'تفریق'),
     ]
     for a, b, ans, kind in fracs:
-        add('ch2', 'ch2_add', f'{kind} کسرهای {a} و {b} را بنویسید.', ans, 'متوسط', 'مخرج مشترک بگیرید.')
+        if kind == 'جمع':
+            add('ch2', 'ch2_add', math_question('حاصل جمع زیر را بنویسید.', f'{a} + {b}'), ans, 'متوسط', 'مخرج مشترک بگیرید.')
+        else:
+            add('ch2', 'ch2_add', math_question('حاصل تفریق زیر را بنویسید.', f'{a} - {b}'), ans, 'متوسط', 'مخرج مشترک بگیرید.')
 
     muls = [
         ('1/2', '1/3', '1/6'),
@@ -97,7 +105,7 @@ def build():
         ('2/3', '3/8', '1/4'),
     ]
     for a, b, ans in muls:
-        add('ch2', 'ch2_mul', f'حاصل ضرب {a} × {b} را ساده کنید.', ans, 'متوسط', 'صورت‌ها و مخرج‌ها را در هم ضرب کنید و ساده کنید.')
+        add('ch2', 'ch2_mul', math_question('حاصل ضرب زیر را ساده کنید.', f'{a} × {b}'), ans, 'متوسط', 'صورت‌ها و مخرج‌ها را در هم ضرب کنید و ساده کنید.')
 
     divs = [
         ('1/2', '1/4', '2'),
@@ -112,7 +120,7 @@ def build():
         ('4/7', '2/7', '2'),
     ]
     for a, b, ans in divs:
-        add('ch2', 'ch2_div', f'حاصل تقسیم {a} ÷ {b} را بنویسید.', ans, 'سخت', 'تقسیم کسر یعنی ضرب در معکوس.')
+        add('ch2', 'ch2_div', math_question('حاصل تقسیم زیر را بنویسید.', f'{a} ÷ {b}'), ans, 'سخت', 'تقسیم کسر یعنی ضرب در معکوس.')
 
     calcs = [
         ('1/2 + 1/4 × 1/2', '5/8'),
@@ -127,8 +135,7 @@ def build():
         ('1/2 × 3/4 + 1/8', '1/2'),
     ]
     for expr, ans in calcs:
-        add('ch2', 'ch2_calc', f'حاصل عبارت {expr} را بنویسید.', ans, 'سخت', 'ترتیب عملیات را رعایت کنید.')
-
+        add('ch2', 'ch2_calc', math_question('حاصل عبارت زیر را بنویسید.', expr), ans, 'سخت', 'ترتیب عملیات را رعایت کنید.')
     reviews = [
         ('۳٫۴ + ۱٫۲', '4.6'),
         ('۵٫۷۵ - ۲٫۲۵', '3.5'),
