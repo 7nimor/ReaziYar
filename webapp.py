@@ -189,6 +189,10 @@ form.inline { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
 .badge { animation:rise .4s ease both; }
 .stat .v { animation:spark 2.6s ease-in-out infinite; display:inline-block; }
 .hero-stick { display:inline-block; font-size:28px; vertical-align:middle; margin-left:8px; animation:wiggle 2.8s ease-in-out infinite; }
+body.desktop-fast *, body.desktop-fast .stickers .sticker, body.desktop-fast .side h1, body.desktop-fast .cheer .emoji, body.desktop-fast .cheer-mini .e, body.desktop-fast .result-sticker, body.desktop-fast .stat .v, body.desktop-fast .hero-stick {
+  animation:none !important; transition:none !important;
+}
+body.desktop-fast .main { background:#e8f6f8; }
 @media (prefers-reduced-motion:reduce) {
   *, .stickers .sticker, .side h1, .cheer .emoji, .cheer-mini .e, .result-sticker, .stat .v, .hero-stick {
     animation:none !important; transition:none !important;

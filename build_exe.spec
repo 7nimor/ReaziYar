@@ -1,12 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
+from PyInstaller.utils.hooks import collect_all
 
 root = os.path.abspath('.')
+qt_datas, qt_binaries, qt_hidden = collect_all('PySide6')
 
 a = Analysis(
     ['main.py'],
     pathex=[root],
-    binaries=[],
+    binaries=qt_binaries,
     datas=[
         ('app/data/curriculum.json', 'app/data'),
         ('app/data/questions.json', 'app/data'),
@@ -22,11 +24,13 @@ a = Analysis(
         ('assets/stickers/spark.png', 'assets/stickers'),
         ('assets/logo.png', 'assets'),
         ('assets/app.ico', 'assets'),
-    ],
+    ] + qt_datas,
     hiddenimports=[
         'arabic_reshaper',
         'bidi',
-    ],
+        'PySide6.QtWebEngineCore',
+        'PySide6.QtWebEngineWidgets',
+    ] + qt_hidden,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
