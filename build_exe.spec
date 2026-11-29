@@ -42,8 +42,7 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
+    [],
     [],
     name='Riaziyar',
     debug=False,
@@ -53,4 +52,14 @@ exe = EXE(
     console=False,
     icon='assets/app.ico',
     version='file_version_info.txt',
+    exclude_binaries=True,
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=True,
+    name='Riaziyar',
 )

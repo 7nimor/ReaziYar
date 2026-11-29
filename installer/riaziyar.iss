@@ -34,7 +34,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional icons:"; Flags: checkedonce
 
 [Files]
-Source: "..\dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\Riaziyar\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\assets\fonts\Vazirmatn-Regular.ttf"; DestDir: "{app}\fonts"; Flags: ignoreversion
 Source: "..\assets\fonts\Vazirmatn-Bold.ttf"; DestDir: "{app}\fonts"; Flags: ignoreversion
 Source: "..\assets\fonts\Vazirmatn.ttf"; DestDir: "{app}\fonts"; Flags: ignoreversion

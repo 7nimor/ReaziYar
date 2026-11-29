@@ -40,7 +40,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Riaziyar-App
-          path: dist/Riaziyar.exe
+          path: dist/Riaziyar/**
       - name: Publish release files
         uses: softprops/action-gh-release@v2
         with:
@@ -55,7 +55,6 @@ jobs:
             نیازی به نصب پایتون نیست.
           files: |
             dist/Riaziyar-Setup.exe
-            dist/Riaziyar.exe
           fail_on_unmatched_files: true
           make_latest: true
         env:
