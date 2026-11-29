@@ -128,6 +128,7 @@ def main():
             return
         QTimer.singleShot(70, load_when_ready)
 
+    QTimer.singleShot(0, build_view)
     QTimer.singleShot(10, load_when_ready)
     code = qt.exec()
     server = server_holder.get('server')
