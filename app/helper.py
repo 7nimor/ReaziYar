@@ -120,10 +120,13 @@ def normalize_answer(value):
     text = str(value).strip()
     text = text.replace('ي', 'ی').replace('ك', 'ک')
     text = text.replace(' ', '').replace('،', ',').replace('٫', '.')
+    text = text.replace('−', '-').replace('–', '-').replace('—', '-')
     fa_digits = '۰۱۲۳۴۵۶۷۸۹'
     en = '0123456789'
     for i, d in enumerate(fa_digits):
         text = text.replace(d, en[i])
+    if text.startswith('منفی'):
+        text = '-' + text[4:]
     return text
 
 

@@ -32,6 +32,35 @@ class PracticePlan:
         return [dict(r) for r in rows]
 
     @classmethod
+    def chapter_progress(cls, student_id):
+        conn = Database.connect()
+        rows = conn.execute(
+            """SELECT a.chapter_id,
+                      COUNT(a.id) AS answered,
+                      SUM(CASE WHEN a.correct=1 THEN 1 ELSE 0 END) AS correct,
+                      COUNT(DISTINCT a.session_id) AS sessions
+               FROM answers a
+               JOIN sessions s ON s.id = a.session_id
+               WHERE a.student_id=? AND s.mode='practice' AND a.chapter_id IS NOT NULL
+               GROUP BY a.chapter_id""",
+            (student_id,)
+        ).fetchall()
+        conn.close()
+        result = {}
+        for row in rows:
+            answered = row['answered'] or 0
+            correct = row['correct'] or 0
+            percent = int(round((correct / answered) * 100)) if answered else 0
+            result[row['chapter_id']] = {
+                'answered': answered,
+                'correct': correct,
+                'sessions': row['sessions'] or 0,
+                'percent': percent,
+                'done': answered > 0,
+            }
+        return result
+
+    @classmethod
     def weak_skills_from_exam(cls, student_id, chapter_id=None):
         answers = cls.exam_answers(student_id)
         if not answers:

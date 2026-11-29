@@ -1,6 +1,4 @@
-import os
-
-from app.helper import WRITE_DIR, fa_today, to_fa_digits
+from app.helper import fa_today, mastery_label
 from app.models import Student, Star, Answer
 from app.services.diagnostic import Diagnostic
 from app.services.mastery import Mastery
@@ -35,29 +33,51 @@ class Report:
     @classmethod
     def build_chapters(cls, student_id):
         chapters = Mastery.chapter_summary(student_id)
-        progress = Diagnostic.chapter_progress(student_id)
+        exam_progress = Diagnostic.chapter_progress(student_id)
+        practice_progress = PracticePlan.chapter_progress(student_id)
         cards = []
         for ch in chapters:
             skills = ch.get('skills', [])
-            weak = [s for s in skills if s['label'] == 'ضعیف' and s['attempts'] > 0]
-            mid = [s for s in skills if s['label'] == 'متوسط' and s['attempts'] > 0]
-            strong = [s for s in skills if s['label'] == 'قوی']
-            info = progress.get(ch['chapter_id'], {})
-            answered = info.get('answered', 0)
+            attempted = [s for s in skills if s['attempts'] > 0]
+            exam = exam_progress.get(ch['chapter_id'], {})
+            prac = practice_progress.get(ch['chapter_id'], {})
+            exam_answered = exam.get('answered', 0)
+            exam_sessions = exam.get('sessions', 0)
+            practice_answered = prac.get('answered', 0)
+            practice_sessions = prac.get('sessions', 0)
+            if not exam_answered and not practice_answered and not attempted:
+                continue
+            weak = [s for s in attempted if s['label'] == 'ضعیف']
+            mid = [s for s in attempted if s['label'] == 'متوسط']
+            strong = [s for s in attempted if s['label'] == 'قوی']
+            if attempted:
+                avg = sum(s['score'] for s in attempted) / len(attempted)
+                percent = int(round(avg * 100))
+                label = mastery_label(avg)
+            elif exam_answered:
+                percent = exam.get('percent', 0)
+                label = mastery_label(percent / 100)
+            else:
+                percent = prac.get('percent', 0)
+                label = mastery_label(percent / 100) if practice_answered else 'نامشخص'
             cards.append({
                 'chapter_id': ch['chapter_id'],
                 'title': ch['chapter_title'],
                 'order': ch['order'],
-                'percent': ch['percent'],
-                'label': ch['label'],
+                'percent': percent,
+                'label': label,
                 'hint': CHAPTER_HINTS.get(ch['chapter_id'], ''),
-                'advice': cls.advice(ch['label'], weak or mid),
+                'advice': cls.advice(label, weak or mid),
                 'weak_count': len(weak),
                 'mid_count': len(mid),
                 'strong_count': len(strong),
-                'answered': answered,
-                'exam_percent': info.get('percent', 0),
-                'done': bool(info.get('done')),
+                'answered': exam_answered,
+                'exam_sessions': exam_sessions,
+                'exam_percent': exam.get('percent', 0),
+                'practice_answered': practice_answered,
+                'practice_sessions': practice_sessions,
+                'practice_percent': prac.get('percent', 0),
+                'done': bool(exam.get('done')),
                 'top_weak': [s['skill_title'] for s in weak[:3]],
             })
         cards.sort(key=lambda x: x['order'])
@@ -82,45 +102,3 @@ class Report:
             'has_exam': has_exam,
             'date': fa_today(),
         }
-
-    @classmethod
-    def build_text(cls, student_id):
-        summary = cls.build_summary(student_id)
-        cards = cls.build_chapters(student_id)
-        lines = [
-            'گزارش ریاضی‌یار ششم',
-            '=' * 28,
-            f'دانش‌آموز: {summary["name"]}',
-            f'کلاس: {summary["class_name"]}',
-            f'تاریخ: {summary["date"]}',
-            f'ستاره‌ها: {to_fa_digits(summary["stars"])}',
-            f'پاسخ‌ها: {to_fa_digits(summary["total"])} | درست: {to_fa_digits(summary["correct"])} | نمره کلی: {to_fa_digits(summary["percent"])}٪',
-            '',
-            'گزارش فصل‌ها:',
-        ]
-        for ch in cards:
-            lines.append(f'فصل {to_fa_digits(ch["order"])}: {ch["title"]}')
-            lines.append(f'  وضعیت: {ch["label"]} ({to_fa_digits(ch["percent"])}٪)')
-            lines.append(f'  توضیح: {ch["hint"]}')
-            lines.append(f'  پیشنهاد: {ch["advice"]}')
-            if ch['answered']:
-                lines.append(f'  سؤال‌های آزمون: {to_fa_digits(ch["answered"])} | نمره آزمون: {to_fa_digits(ch["exam_percent"])}٪')
-            else:
-                lines.append('  هنوز در آزمون این فصل شرکت نکرده')
-            if ch['top_weak']:
-                lines.append(f'  ضعف‌ها: {"، ".join(ch["top_weak"])}')
-            lines.append('')
-        lines.append('تهیه‌کننده: نیما اورنگی | ریاضی‌یار')
-        return '\n'.join(lines)
-
-    @classmethod
-    def save(cls, student_id):
-        text = cls.build_text(student_id)
-        out_dir = os.path.join(WRITE_DIR, 'reports')
-        os.makedirs(out_dir, exist_ok=True)
-        student = Student.get(student_id)
-        name = f"{student['first_name']}_{student['last_name']}"
-        path = os.path.join(out_dir, f'report_{student_id}_{name}.txt')
-        with open(path, 'w', encoding='utf-8') as f:
-            f.write(text)
-        return path, text

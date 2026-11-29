@@ -56,7 +56,22 @@ class Student:
 
     @classmethod
     def full_name(cls, student):
-        return f"{student['first_name']} {student['last_name']}"
+        first = (student.get('first_name') or '').strip()
+        last = (student.get('last_name') or '').strip()
+        return f'{first} {last}'.strip() or 'دانش‌آموز'
+
+    @classmethod
+    def needs_welcome(cls, student=None):
+        student = student or cls.owner()
+        if not student:
+            return True
+        first = (student.get('first_name') or '').strip()
+        last = (student.get('last_name') or '').strip()
+        if not first or not last:
+            return True
+        if first in ('دانش‌آموز', 'کاربر'):
+            return True
+        return False
 
 
 class Session:

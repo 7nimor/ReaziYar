@@ -55,10 +55,10 @@ class Mastery:
                 'chapter_title': meta['chapter_title'],
                 'order': meta['order'],
                 'score': round(score, 3),
-                'percent': int(round(score * 100)),
-                'label': mastery_label(score),
+                'percent': int(round(score * 100)) if attempts else 0,
+                'label': mastery_label(score) if attempts else 'نامشخص',
                 'attempts': attempts,
-                'needed_practice': practice_count_for_score(score if attempts else 0.0),
+                'needed_practice': practice_count_for_score(score) if attempts else 0,
             })
         rows.sort(key=lambda x: (x['score'], -x['order']))
         return rows

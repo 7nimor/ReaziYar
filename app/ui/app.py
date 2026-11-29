@@ -14,6 +14,7 @@ from app.ui.diagnostic_view import DiagnosticView
 from app.ui.practice_view import PracticeView
 from app.ui.dashboard import DashboardView
 from app.ui.report_view import ReportView
+from app.ui.welcome import WelcomeOverlay
 
 
 class RiaziyarApp(ctk.CTk):
@@ -26,16 +27,16 @@ class RiaziyarApp(ctk.CTk):
         self.configure(fg_color=COLORS['bg'])
         self._set_icon()
         self.current_student_id = Student.ensure_owner()
-        self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
-        self.side = ctk.CTkFrame(self, width=220, fg_color=COLORS['primary'], corner_radius=0)
-        self.side.grid(row=0, column=0, sticky='nsw')
-        self.side.grid_propagate(False)
-        self._build_sidebar()
         self.container = ctk.CTkFrame(self, fg_color=COLORS['bg'], corner_radius=0)
-        self.container.grid(row=0, column=1, sticky='nsew')
+        self.container.grid(row=0, column=0, sticky='nsew')
         self.container.grid_columnconfigure(0, weight=1)
         self.container.grid_rowconfigure(0, weight=1)
+        self.side = ctk.CTkFrame(self, width=220, fg_color=COLORS['primary'], corner_radius=0)
+        self.side.grid(row=0, column=1, sticky='nsw')
+        self.side.grid_propagate(False)
+        self._build_sidebar()
         self.frames = {}
         for View in (HomeView, StudentSelectView, DiagnosticView, PracticeView, DashboardView, ReportView):
             frame = View(self.container, self)
@@ -43,7 +44,7 @@ class RiaziyarApp(ctk.CTk):
             frame.grid(row=0, column=0, sticky='nsew')
         self.set_student(self.current_student_id)
         self.show('HomeView')
-        self.after(400, self._show_credit_once)
+        self.after(300, self._show_welcome_if_needed)
         self.after(700, self._ensure_desktop_shortcut)
 
     def _set_icon(self):
@@ -60,7 +61,11 @@ class RiaziyarApp(ctk.CTk):
             except Exception:
                 pass
 
-    def _show_credit_once(self):
+    def _show_welcome_if_needed(self):
+        student = Student.get(self.current_student_id) if self.current_student_id else Student.owner()
+        if Student.needs_welcome(student):
+            WelcomeOverlay(self)
+            return
         flag = os.path.join(WRITE_DIR, '.riaziyar_credit_shown')
         if os.path.exists(flag):
             return
@@ -117,6 +122,7 @@ class RiaziyarApp(ctk.CTk):
             ('گزارش', 'ReportView'),
             ('حساب', 'StudentSelectView'),
         ]
+
         for title, name in buttons:
             ctk.CTkButton(
                 self.side,
@@ -130,9 +136,10 @@ class RiaziyarApp(ctk.CTk):
             ).pack(fill='x', padx=16, pady=4)
         ctk.CTkLabel(
             self.side,
-            text=t('معلم: نیما اورنگی'),
-            font=font(13),
+            text=t('سازنده نیما اورنگی\nشهید نیک‌نژاد · ناحیه ۴ کرج'),
+            font=font(12),
             text_color='#B7E8E4',
+            justify='center',
         ).pack(side='bottom', pady=16)
 
     def show(self, name):

@@ -3,7 +3,9 @@
 __pycache__/
 *.pyc
 app/data/riaziyar.db
+app/data/riaziyar_user.db
 reports/
+.riaziyar_*
 build/
 dist/
 *.spec.bak

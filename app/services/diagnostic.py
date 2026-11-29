@@ -78,7 +78,10 @@ class Diagnostic:
         mid = [q for q in pool if q['level'] == 'متوسط']
         hard = [q for q in pool if q['level'] == 'سخت']
         selected = []
-        selected.extend(pick_unique(easy, max(2, count // 3)))
+        if chapter_id == 'ch1':
+            integers = [q for q in pool if q.get('skill_id') == 'ch1_integer']
+            selected.extend(pick_unique(integers, min(3, len(integers), count)))
+        selected.extend(pick_unique([q for q in easy if q not in selected], max(2, count // 3)))
         selected.extend(pick_unique([q for q in mid if q not in selected], max(3, count // 2)))
         selected.extend(pick_unique([q for q in hard if q not in selected], max(2, count // 4)))
         if len(selected) < count:
