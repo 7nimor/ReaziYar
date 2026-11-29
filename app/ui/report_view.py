@@ -7,7 +7,7 @@ from app.ui.theme import COLORS, font, t, tn, label_color
 
 class ReportView(ctk.CTkFrame):
     def __init__(self, master, app):
-        super().__init__(master, fg_color=COLORS['bg'])
+        super().__init__(master, fg_color='transparent')
         self.app = app
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(2, weight=1)
@@ -85,11 +85,11 @@ class ReportView(ctk.CTkFrame):
         cheer = ctk.CTkFrame(self.box, fg_color=COLORS['card'], corner_radius=16)
         cheer.grid(row=0, column=0, columnspan=2, sticky='ew', padx=8, pady=(0, 12))
         if summary['percent'] >= 70:
-            title, text = '🏆 گزارش درخشان!', 'داری عالی پیش میری؛ فصل‌های ضعیف رو هم جمع کن'
+            title, text = 'گزارش درخشان!', 'داری عالی پیش میری؛ فصل‌های ضعیف رو هم جمع کن'
         elif summary['percent'] >= 40:
-            title, text = '📈 داری پیشرفت می‌کنی!', 'هر فصل یه داستان داره؛ با تمرین نمره‌ت بالاتر میره'
+            title, text = 'داری پیشرفت می‌کنی!', 'هر فصل یه داستان داره؛ با تمرین نمره‌ت بالاتر میره'
         else:
-            title, text = '🌱 شروع مسیر قهرمانی', 'اول آزمون فصل‌ها، بعد تمرین؛ قدم‌به‌قدم جلو برو'
+            title, text = 'شروع مسیر قهرمانی', 'اول آزمون فصل‌ها، بعد تمرین؛ قدم‌به‌قدم جلو برو'
         ctk.CTkLabel(cheer, text=t(title), font=font(18, 'bold'), text_color=COLORS['primary']).pack(anchor='e', padx=16, pady=(14, 4))
         ctk.CTkLabel(cheer, text=t(text), font=font(14), text_color=COLORS['muted']).pack(anchor='e', padx=16, pady=(0, 14))
 

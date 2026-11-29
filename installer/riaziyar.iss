@@ -35,6 +35,15 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 
 [Files]
 Source: "..\dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\assets\fonts\Vazirmatn-Regular.ttf"; DestDir: "{app}\fonts"; Flags: ignoreversion
+Source: "..\assets\fonts\Vazirmatn-Bold.ttf"; DestDir: "{app}\fonts"; Flags: ignoreversion
+Source: "..\assets\fonts\Vazirmatn.ttf"; DestDir: "{app}\fonts"; Flags: ignoreversion
+Source: "..\assets\fonts\Vazirmatn-Regular.ttf"; DestDir: "{userfonts}"; FontInstall: "Vazirmatn Regular"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\assets\fonts\Vazirmatn-Bold.ttf"; DestDir: "{userfonts}"; FontInstall: "Vazirmatn Bold"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\assets\fonts\Vazirmatn.ttf"; DestDir: "{userfonts}"; FontInstall: "Vazirmatn"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "..\assets\stickers\*"; DestDir: "{app}\assets\stickers"; Flags: ignoreversion
+Source: "..\assets\logo.png"; DestDir: "{app}\assets"; Flags: ignoreversion
+Source: "..\assets\app.ico"; DestDir: "{app}\assets"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppNameFa}"; Filename: "{app}\{#MyAppExeName}"

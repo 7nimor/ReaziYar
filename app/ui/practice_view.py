@@ -8,7 +8,7 @@ from app.ui.theme import COLORS, font, t, tn, label_color
 
 class PracticeView(ctk.CTkFrame):
     def __init__(self, master, app):
-        super().__init__(master, fg_color=COLORS['bg'])
+        super().__init__(master, fg_color='transparent')
         self.app = app
         self.questions = []
         self.index = 0
@@ -110,7 +110,7 @@ class PracticeView(ctk.CTkFrame):
             ).pack(anchor='e', padx=16, pady=(0, 14))
             return
 
-        ctk.CTkLabel(cheer, text=t('💪 وقت تقویت ضعفه!'), font=font(18, 'bold'), text_color=COLORS['primary']).pack(anchor='e', padx=16, pady=(14, 4))
+        ctk.CTkLabel(cheer, text=t('وقت تقویت ضعفه!'), font=font(18, 'bold'), text_color=COLORS['primary']).pack(anchor='e', padx=16, pady=(14, 4))
         ctk.CTkLabel(
             cheer,
             text=t('هر تمرین درست یعنی یه مهارت قوی‌تر؛ بزن بریم'),
@@ -217,11 +217,11 @@ class PracticeView(ctk.CTkFrame):
         if ok:
             self.correct_count += 1
             total = Star.add(self.app.current_student_id, 2)
-            self.feedback.configure(text=t(f'🌟 عالی! {q.get("feedback", "")}'), text_color=COLORS['success'])
+            self.feedback.configure(text=t(f'عالی! {q.get("feedback", "")}'), text_color=COLORS['success'])
             self.stars_label.configure(text=t(f'ستاره‌ها: {tn(total)}'))
         else:
             self.feedback.configure(
-                text=t(f'💪 پاسخ درست: {q["answer"]} — {q.get("feedback", "")}'),
+                text=t(f'پاسخ درست: {q["answer"]} — {q.get("feedback", "")}'),
                 text_color=COLORS['danger'],
             )
         self.index += 1

@@ -6,7 +6,7 @@ from app.ui.theme import COLORS, font, t
 
 class StudentSelectView(ctk.CTkFrame):
     def __init__(self, master, app):
-        super().__init__(master, fg_color=COLORS['bg'])
+        super().__init__(master, fg_color='transparent')
         self.app = app
         self.grid_columnconfigure(0, weight=1)
 

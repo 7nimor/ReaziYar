@@ -3,14 +3,15 @@ import customtkinter as ctk
 from app.models import Student, Star, Answer
 from app.services.mastery import Mastery
 from app.services.practice_plan import PracticePlan
+from app.ui.stickers import sticker_image
 from app.ui.theme import COLORS, font, t, tn, label_color
 
 
 CHEERS = [
-    ('🔥', 'امروز روز پیشرفته', 'یه فصل رو شروع کن و ستاره جمع کن'),
-    ('💪', 'مغزت داره قوی‌تر میشه', 'هر تمرین درست یعنی یه قدم جلوتر'),
-    ('🌟', 'ستاره بعدی منتظرته', 'با آزمون فصل، مسیرت روشن‌تر میشه'),
-    ('🎉', 'تو می‌تونی قهرمان باشی', 'ضعف‌ها فقط تمرین بیشتر می‌خوان'),
+    ('rocket.png', 'امروز روز پیشرفته', 'یه فصل رو شروع کن و ستاره جمع کن'),
+    ('target.png', 'مغزت داره قوی‌تر میشه', 'هر تمرین درست یعنی یه قدم جلوتر'),
+    ('star.png', 'ستاره بعدی منتظرته', 'با آزمون فصل، مسیرت روشن‌تر میشه'),
+    ('trophy.png', 'تو می‌تونی قهرمان باشی', 'ضعف‌ها فقط تمرین بیشتر می‌خوان'),
 ]
 
 
@@ -23,7 +24,7 @@ def star_goal(stars):
 
 class HomeView(ctk.CTkFrame):
     def __init__(self, master, app):
-        super().__init__(master, fg_color=COLORS['bg'])
+        super().__init__(master, fg_color='transparent')
         self.app = app
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(5, weight=1)
@@ -47,14 +48,18 @@ class HomeView(ctk.CTkFrame):
         for i in range(3):
             self.path.grid_columnconfigure(i, weight=1)
         self.path_cards = []
+        self._path_icons = []
         for i, (num, title, text, ico) in enumerate([
-            ('مرحله ۱', 'آزمون', 'یک فصل را امتحان کن تا بفهمیم کجا قوی هستی', '📝'),
-            ('مرحله ۲', 'تمرین', 'ضعف‌های همان آزمون را با تمرین قوی کن', '🎯'),
-            ('مرحله ۳', 'گزارش', 'پیشرفت و ستاره‌هایت را ببین', '📊'),
+            ('مرحله ۱', 'آزمون', 'یک فصل را امتحان کن تا بفهمیم کجا قوی هستی', 'books.png'),
+            ('مرحله ۲', 'تمرین', 'ضعف‌های همان آزمون را با تمرین قوی کن', 'target.png'),
+            ('مرحله ۳', 'گزارش', 'پیشرفت و ستاره‌هایت را ببین', 'trophy.png'),
         ]):
             card = ctk.CTkFrame(self.path, fg_color=COLORS['bar_bg'], corner_radius=14, border_width=1, border_color='#d5ecee')
             card.grid(row=0, column=i, sticky='nsew', padx=6, pady=4)
-            ctk.CTkLabel(card, text=ico, font=font(18)).pack(anchor='w', padx=12, pady=(10, 0))
+            img = sticker_image(ico, 28)
+            if img is not None:
+                self._path_icons.append(img)
+                ctk.CTkLabel(card, text='', image=img).pack(anchor='w', padx=12, pady=(10, 0))
             ctk.CTkLabel(card, text=t(num), font=font(12), text_color=COLORS['primary']).pack(anchor='e', padx=12, pady=(2, 0))
             ctk.CTkLabel(card, text=t(title), font=font(15, 'bold'), text_color=COLORS['text']).pack(anchor='e', padx=12, pady=2)
             ctk.CTkLabel(card, text=t(text), font=font(12), text_color=COLORS['muted'], wraplength=200, justify='right').pack(anchor='e', padx=12, pady=(0, 12))
@@ -82,10 +87,14 @@ class HomeView(ctk.CTkFrame):
         self.cheer_grid.grid(row=2, column=0, sticky='ew', padx=20, pady=4)
         for i in range(4):
             self.cheer_grid.grid_columnconfigure(i, weight=1)
-        for i, (emoji, title, text) in enumerate(CHEERS):
+        self._cheer_icons = []
+        for i, (ico, title, text) in enumerate(CHEERS):
             card = ctk.CTkFrame(self.cheer_grid, fg_color=COLORS['card'], corner_radius=14)
             card.grid(row=0, column=i, sticky='ew', padx=8, pady=8)
-            ctk.CTkLabel(card, text=emoji, font=font(26)).pack(pady=(12, 2))
+            img = sticker_image(ico, 34)
+            if img is not None:
+                self._cheer_icons.append(img)
+                ctk.CTkLabel(card, text='', image=img).pack(pady=(12, 2))
             ctk.CTkLabel(card, text=t(title), font=font(14, 'bold'), text_color=COLORS['text']).pack(pady=2)
             ctk.CTkLabel(card, text=t(text), font=font(12), text_color=COLORS['muted'], wraplength=180, justify='center').pack(padx=10, pady=(2, 12))
 
@@ -115,7 +124,7 @@ class HomeView(ctk.CTkFrame):
 
         guide = ctk.CTkFrame(self, fg_color=COLORS['card'], corner_radius=16)
         guide.grid(row=4, column=0, sticky='ew', padx=28, pady=8)
-        ctk.CTkLabel(guide, text=t('راهنما 🧭'), font=font(20, 'bold'), text_color=COLORS['text']).pack(anchor='e', padx=16, pady=(14, 4))
+        ctk.CTkLabel(guide, text=t('راهنما'), font=font(20, 'bold'), text_color=COLORS['text']).pack(anchor='e', padx=16, pady=(14, 4))
         ctk.CTkLabel(
             guide,
             text=t('چطور ستاره بگیری و با آزمون و تمرین جلو بروی'),
@@ -177,16 +186,16 @@ class HomeView(ctk.CTkFrame):
         has_exam = PracticePlan.has_exam(sid)
 
         if stars >= 20:
-            self.cheer_title.configure(text=t(f'🏆 وای {name}، ستاره‌هات زیاد شدن!'))
+            self.cheer_title.configure(text=t(f'وای {name}، ستاره‌هات زیاد شدن!'))
             self.cheer_text.configure(text=t('داری قهرمان ریاضی میشی؛ یه فصل دیگه رو هم بترکون'))
         elif stars >= 5:
-            self.cheer_title.configure(text=t(f'⭐ سلام {name}'))
+            self.cheer_title.configure(text=t(f'سلام {name}'))
             self.cheer_text.configure(text=t(f'تا حالا {tn(stars)} ستاره گرفتی؛ امروز هم یکی دیگه جمع کن'))
         else:
-            self.cheer_title.configure(text=t(f'🚀 سلام {name}'))
+            self.cheer_title.configure(text=t(f'سلام {name}'))
             self.cheer_text.configure(text=t('اولین ستاره‌هات منتظرن؛ یه آزمون کوتاه شروع کن'))
 
-        self.title_label.configure(text=t(f'سلام {name} ✨'))
+        self.title_label.configure(text=t(f'سلام {name}'))
         self.sub_label.configure(text=t(f'تا حالا {tn(len(answers))} پاسخ داده‌ای'))
         self.cards[0].configure(text=tn(stars))
         self.cards[1].configure(text=tn(len(weak)))

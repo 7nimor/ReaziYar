@@ -8,6 +8,7 @@ from PIL import Image, ImageTk
 from app.helper import CREDIT_TEXT, ICON_PATH, LOGO_PATH, WRITE_DIR
 from app.models import Student
 from app.ui.theme import setup_theme, COLORS, font, t
+from app.ui.stickers import StickerLayer
 from app.ui.home import HomeView
 from app.ui.student_select import StudentSelectView
 from app.ui.diagnostic_view import DiagnosticView
@@ -33,6 +34,7 @@ class RiaziyarApp(ctk.CTk):
         self.container.grid(row=0, column=0, sticky='nsew')
         self.container.grid_columnconfigure(0, weight=1)
         self.container.grid_rowconfigure(0, weight=1)
+        self.sticker_layer = StickerLayer(self.container)
         self.side = ctk.CTkFrame(self, width=220, fg_color=COLORS['primary'], corner_radius=0)
         self.side.grid(row=0, column=1, sticky='nsw')
         self.side.grid_propagate(False)
@@ -42,6 +44,7 @@ class RiaziyarApp(ctk.CTk):
             frame = View(self.container, self)
             self.frames[View.__name__] = frame
             frame.grid(row=0, column=0, sticky='nsew')
+        self.sticker_layer.lower()
         self.set_student(self.current_student_id)
         self.show('HomeView')
         self.after(300, self._show_welcome_if_needed)
@@ -150,6 +153,7 @@ class RiaziyarApp(ctk.CTk):
         if hasattr(frame, 'on_show'):
             frame.on_show()
         frame.tkraise()
+        self.sticker_layer.lower()
 
     def set_student(self, student_id):
         self.current_student_id = student_id

@@ -9,7 +9,7 @@ from app.ui.theme import COLORS, font, t, tn
 
 class DiagnosticView(ctk.CTkFrame):
     def __init__(self, master, app):
-        super().__init__(master, fg_color=COLORS['bg'])
+        super().__init__(master, fg_color='transparent')
         self.app = app
         self.questions = []
         self.index = 0
@@ -106,7 +106,7 @@ class DiagnosticView(ctk.CTkFrame):
             return
         cheer = ctk.CTkFrame(self.pick, fg_color=COLORS['card'], corner_radius=16)
         cheer.grid(row=0, column=0, columnspan=3, sticky='ew', padx=8, pady=(4, 12))
-        ctk.CTkLabel(cheer, text=t('🎯 فصل‌ها منتظرن!'), font=font(18, 'bold'), text_color=COLORS['primary']).pack(anchor='e', padx=16, pady=(14, 4))
+        ctk.CTkLabel(cheer, text=t('فصل‌ها منتظرن!'), font=font(18, 'bold'), text_color=COLORS['primary']).pack(anchor='e', padx=16, pady=(14, 4))
         ctk.CTkLabel(
             cheer,
             text=t('یکی رو انتخاب کن و ستاره جمع کن؛ هر فصل یه ماجراجویی جدیده'),
@@ -249,7 +249,7 @@ class DiagnosticView(ctk.CTkFrame):
         if ok:
             self.correct_count += 1
             Star.add(self.app.current_student_id, 1)
-            self.feedback.configure(text=t(f'⭐ آفرین! {q.get("feedback", "")}'), text_color=COLORS['success'])
+            self.feedback.configure(text=t(f'آفرین! {q.get("feedback", "")}'), text_color=COLORS['success'])
         else:
             self.feedback.configure(
                 text=t(f'🌱 پاسخ درست: {q["answer"]} — {q.get("feedback", "")}'),

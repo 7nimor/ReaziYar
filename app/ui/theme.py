@@ -4,7 +4,7 @@ import sys
 import customtkinter as ctk
 from customtkinter import FontManager
 
-from app.helper import BASE_DIR, fa, to_fa_digits
+from app.helper import BASE_DIR, WRITE_DIR, fa, to_fa_digits
 
 
 COLORS = {
@@ -25,10 +25,38 @@ COLORS = {
     'bar_bg': '#D7EEF0',
 }
 
-FONT_DIR = os.path.join(BASE_DIR, 'assets', 'fonts')
-FONT_REGULAR = os.path.join(FONT_DIR, 'Vazirmatn-Regular.ttf')
-FONT_BOLD = os.path.join(FONT_DIR, 'Vazirmatn-Bold.ttf')
 FONT_FAMILY = 'Vazirmatn'
+_FONT_READY = False
+
+
+def _font_candidates():
+    names = (
+        'Vazirmatn-Regular.ttf',
+        'Vazirmatn-Bold.ttf',
+        'Vazirmatn.ttf',
+    )
+    dirs = [
+        os.path.join(BASE_DIR, 'assets', 'fonts'),
+        os.path.join(WRITE_DIR, 'fonts'),
+        os.path.join(WRITE_DIR, 'assets', 'fonts'),
+    ]
+    if getattr(sys, 'frozen', False):
+        dirs.append(os.path.join(os.path.dirname(sys.executable), 'fonts'))
+    if sys.platform == 'win32':
+        local = os.environ.get('LOCALAPPDATA', '')
+        if local:
+            dirs.append(os.path.join(local, 'Microsoft', 'Windows', 'Fonts'))
+    paths = []
+    seen = set()
+    for folder in dirs:
+        if not folder or not os.path.isdir(folder):
+            continue
+        for name in names:
+            path = os.path.join(folder, name)
+            if os.path.exists(path) and path not in seen:
+                seen.add(path)
+                paths.append(path)
+    return paths
 
 
 def _register_windows_font(path):
@@ -42,23 +70,23 @@ def _register_windows_font(path):
 
 
 def setup_theme():
+    global _FONT_READY
     ctk.set_appearance_mode('light')
     ctk.set_default_color_theme('green')
     FontManager.init_font_manager()
-    for path in (FONT_REGULAR, FONT_BOLD):
-        if not os.path.exists(path):
-            continue
+    loaded = False
+    for path in _font_candidates():
         try:
             FontManager.load_font(path)
+            loaded = True
         except Exception:
             pass
         _register_windows_font(path)
+    _FONT_READY = loaded
 
 
 def font(size=18, weight='normal'):
     families = [FONT_FAMILY, 'Vazirmatn', 'Tahoma', 'Segoe UI', 'Arial']
-    if sys.platform == 'win32':
-        families = ['Tahoma', FONT_FAMILY, 'Vazirmatn', 'Segoe UI', 'Arial']
     for family in families:
         try:
             return ctk.CTkFont(family=family, size=size, weight=weight)
