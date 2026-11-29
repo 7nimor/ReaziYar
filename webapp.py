@@ -17,7 +17,7 @@ from app.services.report import Report
 
 Database.init()
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='assets', static_url_path='/assets')
 app.secret_key = 'riaziyar-local-v2'
 
 BASE = """
@@ -28,7 +28,8 @@ BASE = """
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ریاضی‌یار ششم</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+@font-face { font-family:'Vazirmatn'; src:url('/assets/fonts/Vazirmatn-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; }
+@font-face { font-family:'Vazirmatn'; src:url('/assets/fonts/Vazirmatn-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; }
 :root {
   --bg:#E8F6F8; --card:#fff; --primary:#0E8A8A; --primary-dark:#0A6B6B;
   --accent:#F4A261; --accent2:#2A9D8F; --text:#1D3557; --muted:#5C6B7A;
@@ -231,7 +232,8 @@ WELCOME_BASE = """
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خوش آمدی | ریاضی‌یار ششم</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+@font-face { font-family:'Vazirmatn'; src:url('/assets/fonts/Vazirmatn-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; }
+@font-face { font-family:'Vazirmatn'; src:url('/assets/fonts/Vazirmatn-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; }
 :root {
   --bg:#E8F6F8; --card:#fff; --primary:#0E8A8A; --primary-dark:#0A6B6B;
   --accent:#F4A261; --accent2:#2A9D8F; --text:#1D3557; --muted:#5C6B7A; --bar:#D7EEF0;

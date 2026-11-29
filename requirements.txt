@@ -3,4 +3,4 @@ pillow
 arabic-reshaper
 python-bidi
 pyinstaller
-customtkinter
+PySide6
