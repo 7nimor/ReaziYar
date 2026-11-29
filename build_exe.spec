@@ -1,12 +1,14 @@
 # -*- mode: python ; coding: utf-8 -*-
 import os
+from PyInstaller.utils.hooks import collect_all
 
 root = os.path.abspath('.')
+ctk_datas, ctk_binaries, ctk_hidden = collect_all('customtkinter')
 
 a = Analysis(
     ['main.py'],
     pathex=[root],
-    binaries=[],
+    binaries=ctk_binaries,
     datas=[
         ('app/data/curriculum.json', 'app/data'),
         ('app/data/questions.json', 'app/data'),
@@ -16,24 +18,17 @@ a = Analysis(
         ('assets/fonts/Vazirmatn.ttf', 'assets/fonts'),
         ('assets/logo.png', 'assets'),
         ('assets/app.ico', 'assets'),
-        ('webapp.py', '.'),
-    ],
+    ] + ctk_datas,
     hiddenimports=[
         'arabic_reshaper',
         'bidi',
-        'flask',
-        'jinja2',
-        'werkzeug',
-        'werkzeug.serving',
-        'click',
-        'itsdangerous',
-        'markupsafe',
-        'webapp',
-    ],
+        'PIL._tkinter_finder',
+        'customtkinter',
+    ] + ctk_hidden,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['customtkinter'],
+    excludes=[],
     noarchive=False,
 )
 pyz = PYZ(a.pure)
