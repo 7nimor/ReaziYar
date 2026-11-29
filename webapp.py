@@ -8,7 +8,7 @@ if ROOT not in sys.path:
 from flask import Flask, redirect, render_template_string, request, session, url_for
 
 from app.db import Database
-from app.helper import answer_html, answers_match, to_fa_digits
+from app.helper import answer_html, answers_match, needs_frac_input, read_user_answer, to_fa_digits
 from app.models import Answer, Session, Star, Student
 from app.services.diagnostic import Diagnostic
 from app.services.mastery import Mastery
@@ -82,6 +82,11 @@ input, select { font-family:inherit; font-size:16px; padding:10px 12px; border:1
 .frac > span:first-child { border-bottom:2px solid currentColor; padding:0 8px 3px; min-width:1.2em; text-align:center; }
 .frac > span:last-child { padding:3px 8px 0; min-width:1.2em; text-align:center; }
 .mop { display:inline-flex; align-items:center; padding:0 4px; font-weight:700; }
+.frac-form { display:flex; flex-direction:column; align-items:center; gap:16px; margin:8px 0; }
+.frac-input { display:inline-flex; flex-direction:column; align-items:center; gap:0; }
+.frac-input input { width:110px; height:52px; text-align:center; font-family:inherit; font-size:24px; font-weight:700; border:1px solid #cfe6e8; border-radius:12px; color:var(--text); background:#fff; }
+.frac-input .bar { width:120px; height:3px; background:var(--text); margin:8px 0; border-radius:2px; }
+.frac-hint { color:var(--muted); font-size:13px; margin:0; }
 .feedback { margin-top:12px; font-size:16px; }
 .ok { color:var(--strong); } .bad { color:var(--weak); }
 .feedback .ok, .feedback .bad { padding:8px 14px; border-radius:12px; }
@@ -338,6 +343,35 @@ def cheer_box(emoji, title, text):
     )
 
 
+def answer_form(action, question, btn_class='btn-soft'):
+    if question.get('choices'):
+        buttons = [
+            f'<button class="choice-btn" type="submit" name="answer" value="{c}">{c}</button>'
+            for c in question['choices']
+        ]
+        return f'<form method="post" action="{action}" class="choices">{"".join(buttons)}</form>', ''
+    if needs_frac_input(question):
+        html = f'''
+        <form method="post" action="{action}" class="frac-form">
+          <div class="frac-input">
+            <input name="num" inputmode="numeric" autofocus placeholder="صورت" autocomplete="off">
+            <div class="bar"></div>
+            <input name="den" inputmode="numeric" placeholder="مخرج" autocomplete="off">
+          </div>
+          <div class="frac-hint">صورت را بالا و مخرج را پایین بنویس؛ اگر جواب عدد درست است فقط صورت را پر کن</div>
+          <button class="btn {btn_class}" type="submit">ثبت پاسخ</button>
+        </form>
+        '''
+        return '', html
+    html = f'''
+    <form method="post" action="{action}" class="inline">
+      <input name="answer" autofocus placeholder="پاسخ را بنویس" style="min-width:240px">
+      <button class="btn {btn_class}" type="submit">ثبت پاسخ</button>
+    </form>
+    '''
+    return '', html
+
+
 def cheer_grid(items=None):
     items = items or CHEERS[:4]
     bits = []
@@ -541,23 +575,7 @@ def exam():
     chapter_title = session.get('exam_chapter_title', '')
     if q:
         pct = int(((idx) / total) * 100) if total else 0
-        choices_html = ''
-        if q.get('choices'):
-            buttons = []
-            for c in q['choices']:
-                buttons.append(
-                    f'<button class="choice-btn" type="submit" name="answer" value="{c}">{c}</button>'
-                )
-            choices_html = f'<form method="post" action="{url_for("exam_answer")}" class="choices">{"".join(buttons)}</form>'
-            input_html = ''
-        else:
-            input_html = f'''
-            <form method="post" action="{url_for("exam_answer")}" class="inline">
-              <input name="answer" autofocus placeholder="پاسخ را بنویس" style="min-width:240px">
-              <button class="btn btn-soft" type="submit">ثبت پاسخ</button>
-            </form>
-            '''
-            choices_html = ''
+        choices_html, input_html = answer_form(url_for('exam_answer'), q, 'btn-soft')
         body = f'''
         <div class="exam-box">
           <div class="meta">
@@ -683,7 +701,7 @@ def exam_answer():
     if i >= len(questions):
         return redirect(url_for('exam'))
     q = questions[i]
-    user = request.form.get('answer', '').strip()
+    user = read_user_answer(request.form)
     if not user:
         session['exam_feedback'] = '<span class="bad">پاسخ را وارد کن</span>'
         return redirect(url_for('exam'))
@@ -766,21 +784,7 @@ def practice():
         correct = session.get('prac_correct', 0)
         pct = int((idx / total) * 100) if total else 0
         chapter_title = session.get('prac_chapter_title', '')
-        if q.get('choices'):
-            buttons = [
-                f'<button class="choice-btn" type="submit" name="answer" value="{c}">{c}</button>'
-                for c in q['choices']
-            ]
-            choices_html = f'<form method="post" action="{url_for("practice_answer")}" class="choices">{"".join(buttons)}</form>'
-            input_html = ''
-        else:
-            choices_html = ''
-            input_html = f'''
-            <form method="post" action="{url_for("practice_answer")}" class="inline">
-              <input name="answer" autofocus placeholder="پاسخ را بنویس" style="min-width:240px">
-              <button class="btn btn-accent" type="submit">ثبت پاسخ</button>
-            </form>
-            '''
+        choices_html, input_html = answer_form(url_for('practice_answer'), q, 'btn-accent')
         body = f'''
         <div class="exam-box">
           <div class="meta">
@@ -877,7 +881,7 @@ def practice_answer():
     if i >= len(questions):
         return redirect(url_for('practice'))
     q = questions[i]
-    user = request.form.get('answer', '').strip()
+    user = read_user_answer(request.form)
     if not user:
         session['prac_feedback'] = '<span class="bad">پاسخ را وارد کن</span>'
         return redirect(url_for('practice'))

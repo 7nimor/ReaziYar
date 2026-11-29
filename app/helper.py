@@ -4,6 +4,7 @@ import re
 import sys
 import random
 from datetime import datetime
+from fractions import Fraction
 
 import arabic_reshaper
 from bidi.algorithm import get_display
@@ -101,6 +102,27 @@ def math_question(title, expr):
     return f'{title}<div class="math-line">{math_expr_html(expr)}</div>'
 
 
+def needs_frac_input(question):
+    if not question:
+        return False
+    if question.get('chapter_id') == 'ch2':
+        return True
+    return '/' in str(question.get('answer', ''))
+
+
+def read_user_answer(form):
+    answer = (form.get('answer') or '').strip()
+    if answer:
+        return answer
+    num = (form.get('num') or '').strip()
+    den = (form.get('den') or '').strip()
+    if num and den:
+        return f'{num}/{den}'
+    if num:
+        return num
+    return ''
+
+
 def load_json(name):
     path = os.path.join(DATA_DIR, name)
     with open(path, 'r', encoding='utf-8') as f:
@@ -170,6 +192,10 @@ def answers_match(user_answer, correct_answer):
     c = normalize_answer(correct_answer)
     if u == c:
         return True
+    try:
+        return Fraction(u) == Fraction(c)
+    except Exception:
+        pass
     try:
         return abs(float(u) - float(c)) < 1e-6
     except Exception:
