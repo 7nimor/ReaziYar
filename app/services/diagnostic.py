@@ -1,3 +1,6 @@
+import random
+from collections import defaultdict
+
 from app.db import Database
 from app.helper import load_json, pick_unique
 from app.services.mastery import Mastery
@@ -11,9 +14,45 @@ class Diagnostic:
     @classmethod
     def by_skill(cls):
         result = {}
-        for item in cls.questions():
+        for item in cls.unique_questions():
             result.setdefault(item['skill_id'], []).append(item)
         return result
+
+    @classmethod
+    def unique_questions(cls, chapter_id=None):
+        seen = set()
+        result = []
+        for item in cls.questions():
+            if chapter_id and item['chapter_id'] != chapter_id:
+                continue
+            key = item['text'].strip()
+            if key in seen:
+                continue
+            seen.add(key)
+            result.append(item)
+        return result
+
+    @classmethod
+    def answered_ids(cls, student_id, chapter_id=None, mode='diagnostic'):
+        if not student_id:
+            return set()
+        conn = Database.connect()
+        if chapter_id:
+            rows = conn.execute(
+                """SELECT DISTINCT a.question_id FROM answers a
+                   JOIN sessions s ON s.id = a.session_id
+                   WHERE a.student_id=? AND s.mode=? AND a.chapter_id=?""",
+                (student_id, mode, chapter_id)
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                """SELECT DISTINCT a.question_id FROM answers a
+                   JOIN sessions s ON s.id = a.session_id
+                   WHERE a.student_id=? AND s.mode=?""",
+                (student_id, mode)
+            ).fetchall()
+        conn.close()
+        return {row['question_id'] for row in rows}
 
     @classmethod
     def build_quiz(cls, chapter_id=None, per_skill=2):
@@ -23,9 +62,10 @@ class Diagnostic:
         if chapter_id:
             chapters = [c for c in chapters if c['id'] == chapter_id]
         selected = []
+        seen_ids = set()
         for chapter in chapters:
             for skill in chapter['skills']:
-                pool = by_skill.get(skill['id'], [])
+                pool = [q for q in by_skill.get(skill['id'], []) if q['id'] not in seen_ids]
                 easy = [q for q in pool if q['level'] == 'آسان']
                 mid = [q for q in pool if q['level'] == 'متوسط']
                 hard = [q for q in pool if q['level'] == 'سخت']
@@ -33,13 +73,15 @@ class Diagnostic:
                 if easy:
                     chunk.extend(pick_unique(easy, 1))
                 if mid and len(chunk) < per_skill:
-                    chunk.extend(pick_unique(mid, per_skill - len(chunk)))
+                    chunk.extend(pick_unique([q for q in mid if q not in chunk], per_skill - len(chunk)))
                 if len(chunk) < per_skill:
                     remain = [q for q in pool if q not in chunk]
                     chunk.extend(pick_unique(remain, per_skill - len(chunk)))
                 if hard and per_skill > 2:
                     extra = pick_unique([q for q in hard if q not in chunk], 1)
                     chunk.extend(extra)
+                for q in chunk:
+                    seen_ids.add(q['id'])
                 selected.extend(chunk)
         return selected
 
@@ -56,43 +98,80 @@ class Diagnostic:
             weak = [{'skill_id': sid} for sid in skill_map.keys()]
 
         by_skill = cls.by_skill()
+        answered = cls.answered_ids(student_id) if student_id else set()
         selected = []
+        seen_ids = set()
+        seen_texts = set()
         for row in weak:
             pool = by_skill.get(row['skill_id'], [])
             if not pool:
                 continue
-            selected.extend(pick_unique(pool, 1))
+            fresh = [q for q in pool if q['id'] not in answered and q['id'] not in seen_ids]
+            pool = fresh or [q for q in pool if q['id'] not in seen_ids]
+            picked = pick_unique(pool, 1)
+            for q in picked:
+                if q['text'].strip() in seen_texts:
+                    continue
+                selected.append(q)
+                seen_ids.add(q['id'])
+                seen_texts.add(q['text'].strip())
             if len(selected) >= count:
                 break
         if len(selected) < count:
-            all_q = [q for q in cls.questions() if q not in selected]
-            selected.extend(pick_unique(all_q, count - len(selected)))
+            all_q = [
+                q for q in cls.unique_questions()
+                if q['id'] not in seen_ids and q['text'].strip() not in seen_texts
+            ]
+            fresh = [q for q in all_q if q['id'] not in answered]
+            remain = fresh or all_q
+            for q in pick_unique(remain, count - len(selected)):
+                selected.append(q)
+                seen_ids.add(q['id'])
+                seen_texts.add(q['text'].strip())
         return selected[:count]
 
     @classmethod
-    def chapter_exam(cls, chapter_id, count=10):
-        pool = [q for q in cls.questions() if q['chapter_id'] == chapter_id]
+    def chapter_exam(cls, chapter_id, count=10, student_id=None):
+        pool = cls.unique_questions(chapter_id)
         if not pool:
             return []
-        easy = [q for q in pool if q['level'] == 'آسان']
-        mid = [q for q in pool if q['level'] == 'متوسط']
-        hard = [q for q in pool if q['level'] == 'سخت']
+        answered = cls.answered_ids(student_id, chapter_id) if student_id else set()
+        by_skill = defaultdict(list)
+        for q in pool:
+            by_skill[q['skill_id']].append(q)
+        for skill_id, items in by_skill.items():
+            fresh = [q for q in items if q['id'] not in answered]
+            old = [q for q in items if q['id'] in answered]
+            random.shuffle(fresh)
+            random.shuffle(old)
+            by_skill[skill_id] = fresh + old
+        skills = list(by_skill.keys())
+        random.shuffle(skills)
         selected = []
-        if chapter_id == 'ch1':
-            integers = [q for q in pool if q.get('skill_id') == 'ch1_integer']
-            selected.extend(pick_unique(integers, min(3, len(integers), count)))
-        selected.extend(pick_unique([q for q in easy if q not in selected], max(2, count // 3)))
-        selected.extend(pick_unique([q for q in mid if q not in selected], max(3, count // 2)))
-        selected.extend(pick_unique([q for q in hard if q not in selected], max(2, count // 4)))
-        if len(selected) < count:
-            remain = [q for q in pool if q not in selected]
-            selected.extend(pick_unique(remain, count - len(selected)))
+        seen_texts = set()
+        while len(selected) < count:
+            progressed = False
+            for skill_id in skills:
+                bucket = by_skill.get(skill_id) or []
+                while bucket:
+                    q = bucket.pop(0)
+                    key = q['text'].strip()
+                    if key in seen_texts:
+                        continue
+                    selected.append(q)
+                    seen_texts.add(key)
+                    progressed = True
+                    break
+                if len(selected) >= count:
+                    break
+            if not progressed:
+                break
         return selected[:count]
 
     @classmethod
     def chapter_counts(cls):
         counts = {}
-        for item in cls.questions():
+        for item in cls.unique_questions():
             counts[item['chapter_id']] = counts.get(item['chapter_id'], 0) + 1
         return counts
 
@@ -145,4 +224,3 @@ class Diagnostic:
                 'done': True,
             }
         return result
-

@@ -8,7 +8,7 @@ if ROOT not in sys.path:
 from flask import Flask, redirect, render_template_string, request, session, url_for
 
 from app.db import Database
-from app.helper import answer_html, answers_match, needs_frac_input, read_user_answer, to_fa_digits
+from app.helper import answer_html, answers_match, needs_frac_input, question_html, read_user_answer, to_fa_digits
 from app.models import Answer, Session, Star, Student
 from app.services.diagnostic import Diagnostic
 from app.services.mastery import Mastery
@@ -78,6 +78,7 @@ h2 { margin:0 0 8px; color:var(--text); }
 input, select { font-family:inherit; font-size:16px; padding:10px 12px; border:1px solid #cfe6e8; border-radius:10px; }
 .q { font-size:24px; font-weight:700; margin:18px 0; line-height:1.7; }
 .math-line { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; font-size:28px; direction:ltr; }
+.math-ans { direction:ltr; unicode-bidi:isolate; display:inline-block; }
 .frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.15; }
 .frac > span:first-child { border-bottom:2px solid currentColor; padding:0 8px 3px; min-width:1.2em; text-align:center; }
 .frac > span:last-child { padding:3px 8px 0; min-width:1.2em; text-align:center; }
@@ -216,7 +217,7 @@ form.inline { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
     <a href="{{ url_for('practice') }}" class="{{ 'active' if tab=='practice' else '' }}">تمرین</a>
     <a href="{{ url_for('report') }}" class="{{ 'active' if tab=='report' else '' }}">گزارش</a>
     <a href="{{ url_for('account') }}" class="{{ 'active' if tab=='account' else '' }}">حساب</a>
-    <div class="credit">سازنده نیما اورنگی<br>شهید نیک‌نژاد · ناحیه ۴ کرج</div>
+    <div class="credit">سازنده نیما اورنگی<br>شهید نیک‌نژاد۲ · ناحیه ۴ کرج</div>
   </aside>
   <main class="main">
     <div class="stickers" aria-hidden="true">
@@ -346,7 +347,7 @@ def cheer_box(emoji, title, text):
 def answer_form(action, question, btn_class='btn-soft'):
     if question.get('choices'):
         buttons = [
-            f'<button class="choice-btn" type="submit" name="answer" value="{c}">{c}</button>'
+            f'<button class="choice-btn" type="submit" name="answer" value="{c}">{answer_html(c)}</button>'
             for c in question['choices']
         ]
         return f'<form method="post" action="{action}" class="choices">{"".join(buttons)}</form>', ''
@@ -505,7 +506,7 @@ def home():
       </div>
       <div class="advice">
         <b>تمرین</b><br>
-        بعد از آزمون، تمرین همان فصل‌هایی که ضعیف بودی باز می‌شود. هر پاسخ درست در تمرین، دو ستاره می‌دهد. تمرین برای قوی‌تر شدن ضعف‌هاست.
+        بعد از آزمون هر فصل، تمرین همان فصل باز می‌شود و بیشتر روی مباحثی می‌رود که اشتباه داشتی. هر پاسخ درست در تمرین، دو ستاره می‌دهد.
       </div>
       <div class="advice">
         <b>ستاره‌ها و گزارش</b><br>
@@ -550,6 +551,12 @@ def account():
 def exam():
     result = session.pop('exam_result', None)
     if result:
+        if result.get('chapter_id'):
+            practice_href = url_for('practice_start', chapter_id=result['chapter_id'])
+            practice_label = 'شروع تمرین همین فصل'
+        else:
+            practice_href = url_for('practice')
+            practice_label = 'شروع تمرین ضعف‌ها'
         body = f'''
         {result_cheer(result["percent"])}
         <div class="exam-box">
@@ -561,7 +568,7 @@ def exam():
           <div class="feedback ok">{result["message"]}</div>
           <div class="actions">
             <a class="btn btn-primary" href="{url_for('exam')}">آزمون فصل دیگر</a>
-            <a class="btn btn-accent" href="{url_for('practice')}">شروع تمرین ضعف‌ها</a>
+            <a class="btn btn-accent" href="{practice_href}">{practice_label}</a>
             <a class="btn btn-soft" href="{url_for('home')}">خانه</a>
           </div>
         </div>
@@ -583,7 +590,7 @@ def exam():
             <div>سؤال {to_fa_digits(idx + 1)} از {to_fa_digits(total)}</div>
           </div>
           <div class="progress-wrap"><div class="progress-bar" style="width:{pct}%"></div></div>
-          <div class="q">{q["text"]}</div>
+          <div class="q">{question_html(q["text"])}</div>
           {choices_html}
           {input_html}
           <div class="feedback">{feedback}</div>
@@ -671,7 +678,7 @@ def exam_start(chapter_id=None):
     sid = owner_id()
     chapter_title = 'آزمون ترکیبی'
     if chapter_id:
-        questions = Diagnostic.chapter_exam(chapter_id, count=10)
+        questions = Diagnostic.chapter_exam(chapter_id, count=10, student_id=sid)
         for ch in Mastery.curriculum()['chapters']:
             if ch['id'] == chapter_id:
                 chapter_title = ch['title']
@@ -688,6 +695,7 @@ def exam_start(chapter_id=None):
     session['exam_session'] = session_id
     session['exam_total'] = len(questions)
     session['exam_q'] = questions[0]
+    session['exam_chapter_id'] = chapter_id
     session['exam_chapter_title'] = chapter_title
     session.pop('exam_result', None)
     return redirect(url_for('exam'))
@@ -712,7 +720,7 @@ def exam_answer():
         Star.add(sid, 1)
         session['exam_feedback'] = f'<span class="ok">⭐ آفرین! {q.get("feedback", "")}</span>'
     else:
-        session['exam_feedback'] = f'<span class="bad">🌱 پاسخ درست: {answer_html(q["answer"])} — {q.get("feedback", "")}</span>'
+        session['exam_feedback'] = f'<span class="bad">🌱 پاسخ درست: ({answer_html(q["answer"])}) — {q.get("feedback", "")}</span>'
     i += 1
     session['exam_i'] = i
     if i >= len(questions):
@@ -720,8 +728,9 @@ def exam_answer():
         correct = session.get('exam_correct', 0)
         total = session.get('exam_total', 0)
         percent = int(round((correct / total) * 100)) if total else 0
+        chapter_id = session.get('exam_chapter_id')
         if percent >= 80:
-            message = 'عالی بود. می‌توانی سراغ فصل بعدی بروی.'
+            message = 'عالی بود. می‌توانی سراغ فصل بعدی بروی یا تمرین همین فصل را هم بزنی.'
         elif percent >= 50:
             message = 'خوب بود. بهتر است تمرین همین فصل را هم بزنی.'
         else:
@@ -732,6 +741,7 @@ def exam_answer():
             'total': total,
             'percent': percent,
             'message': message,
+            'chapter_id': chapter_id,
         }
         session['exam_q'] = None
         session.pop('exam_questions', None)
@@ -770,7 +780,7 @@ def practice():
         <div class="exam-box">
           <h2>تمرین قفل است</h2>
           <p class="q">اول باید آزمون بدهی</p>
-          <div class="muted">بعد از آزمون، تمرین فصل‌به‌فصل از روی ضعف همان آزمون ساخته می‌شود.</div>
+          <div class="muted">بعد از تمام کردن آزمون هر فصل، تمرین همان فصل باز می‌شود و روی مباحث ضعیف‌تر تمرکز می‌کند.</div>
           <div class="actions"><a class="btn btn-primary" href="{url_for('exam')}">رفتن به آزمون</a></div>
         </div>
         '''
@@ -792,7 +802,7 @@ def practice():
             <div>تمرین {to_fa_digits(idx + 1)} از {to_fa_digits(total)}</div>
           </div>
           <div class="progress-wrap"><div class="progress-bar" style="width:{pct}%"></div></div>
-          <div class="q">{q["text"]}</div>
+          <div class="q">{question_html(q["text"])}</div>
           {choices_html}
           {input_html}
           <div class="feedback">{feedback}</div>
@@ -806,7 +816,7 @@ def practice():
         body = f'''
         <div class="exam-box">
           <h2>تمرین فصل‌به‌فصل</h2>
-          <div class="muted">در آزمون‌ها هنوز ضعفی ثبت نشده. یک آزمون فصل بده تا تمرین همان فصل باز شود.</div>
+          <div class="muted">هنوز آزمون فصلی تمام نشده. یک آزمون فصل بده تا تمرین همان فصل باز شود.</div>
           <div class="actions"><a class="btn btn-primary" href="{url_for('exam')}">رفتن به آزمون</a></div>
         </div>
         '''
@@ -814,12 +824,19 @@ def practice():
 
     cards = ''
     for ch in chapters:
-        skills = '، '.join(s['skill_title'] for s in ch['skills'][:3])
+        skills = '، '.join(s['skill_title'] for s in ch['skills'][:3]) if ch['skills'] else 'مرور فصل'
+        if ch['weak_count']:
+            status = (
+                f'<p class="{label_class(ch["label"])}">نمره آزمون: {to_fa_digits(ch["avg_percent"])}٪ | '
+                f'{to_fa_digits(ch["weak_count"])} مبحث برای تمرین بیشتر</p>'
+            )
+        else:
+            status = f'<p class="{label_class(ch["label"])}">نمره آزمون: {to_fa_digits(ch["avg_percent"])}٪ | مرور سبک</p>'
         cards += f'''
         <div class="chapter-card">
           <div class="num">فصل {to_fa_digits(ch["order"])}</div>
           <h3>{ch["title"]}</h3>
-          <p class="{label_class(ch["label"])}">ضعف آزمون: {to_fa_digits(ch["avg_percent"])}٪ | {to_fa_digits(ch["weak_count"])} مهارت</p>
+          {status}
           <p>{skills}</p>
           <a class="btn btn-accent" href="{url_for('practice_start', chapter_id=ch['id'])}">شروع تمرین این فصل</a>
         </div>
@@ -828,7 +845,7 @@ def practice():
     {cheer_box('💪', 'وقت تقویت ضعفه!', 'هر تمرین درست یعنی یه مهارت قوی‌تر؛ بزن بریم')}
     <div class="card">
       <h2>تمرین فصل‌به‌فصل <span class="hero-stick">🎯</span></h2>
-      <div class="muted">{who_name()} | فقط فصل‌هایی که در آزمون ضعیف بودی اینجا می‌آید</div>
+      <div class="muted">{who_name()} | فصل‌هایی که آزمون دادی باز شده‌اند و تمرین بیشتر روی مباحث ضعیف است</div>
     </div>
     <div class="chapters">{cards}</div>
     {cheer_grid(CHEERS[2:6])}
@@ -892,7 +909,7 @@ def practice_answer():
         Star.add(sid, 2)
         session['prac_feedback'] = f'<span class="ok">🌟 عالی! {q.get("feedback", "")}</span>'
     else:
-        session['prac_feedback'] = f'<span class="bad">💪 پاسخ درست: {answer_html(q["answer"])} — {q.get("feedback", "")}</span>'
+        session['prac_feedback'] = f'<span class="bad">💪 پاسخ درست: ({answer_html(q["answer"])}) — {q.get("feedback", "")}</span>'
     i += 1
     session['prac_i'] = i
     if i >= len(questions):

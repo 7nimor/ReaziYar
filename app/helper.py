@@ -89,13 +89,40 @@ def math_expr_html(expr):
     return text
 
 
+def inline_math(expr):
+    return f'<span class="math-ans">{to_fa_digits(expr)}</span>'
+
+
+def question_html(text):
+    if not text:
+        return ''
+    text = str(text)
+    num = r'[0-9۰-۹]+(?:[./٫][0-9۰-۹]+)?'
+    op = r'\s*[+\-−×÷*]\s*'
+    pattern = re.compile(rf'(?<![0-9۰-۹./٫]){num}(?:{op}{num})+')
+
+    def wrap_part(part):
+        if not part or part.startswith('<'):
+            return part
+        return pattern.sub(lambda m: inline_math(m.group(0)), part)
+
+    parts = re.split(r'(<[^>]+>)', text)
+    return ''.join(wrap_part(p) for p in parts)
+
+
 def answer_html(value):
     text = str(value).strip()
     if '/' in text and text.count('/') == 1:
         a, b = text.split('/')
         if a.strip().lstrip('-').isdigit() and b.strip().isdigit():
-            return frac_html(a.strip(), b.strip())
-    return to_fa_digits(text)
+            html = frac_html(a.strip(), b.strip())
+            if a.strip().startswith('-'):
+                return f'<span class="math-ans">{html}</span>'
+            return html
+    fa_text = to_fa_digits(text)
+    if re.search(r'[0-9۰-۹]', fa_text):
+        return f'<span class="math-ans">{fa_text}</span>'
+    return fa_text
 
 
 def math_question(title, expr):
